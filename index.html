@@ -1161,7 +1161,9 @@ class Component extends DCLogic {
   // No server and no API key. YouTube's IFrame Player API lists a playlist's video ids
   // (newest first, as the channel keeps them) and the public oEmbed endpoint gives each
   // title. Sunday takes the newest 2부 service; a video that can't be shown is skipped.
-  // A playlist YouTube refuses to list is replaced by the channel's uploads, searched by title.
+  // YouTube refuses a playlist from the top when its first video can't be played (deleted,
+  // private) and refuses it altogether when its embedding is switched off: the first is asked
+  // again from the next entries, the second is replaced by the channel's uploads, searched by title.
   // Results are kept so repeat visits show at once; after 5 minutes they are checked again.
   ytTitle(id) {
     const memo = this._ytTitles || (this._ytTitles = {});
@@ -1172,6 +1174,13 @@ class Component extends DCLogic {
         .catch(() => null);
     }
     return memo[id];
+  }
+  // Whether YouTube says outright that a video is gone: deleted (404) or made private (403).
+  // Not being able to ask at all says nothing.
+  ytGone(id) {
+    return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+      .then((r) => r.status === 404 || r.status === 403)
+      .catch(() => false);
   }
   ytApi() {
     const C = this.constructor;
@@ -1189,7 +1198,16 @@ class Component extends DCLogic {
     }
     return C._ytApi;
   }
-  ytPlaylistIds(list) {
+  // A playlist's video ids, newest first. Asked from its first entry, then from the next three:
+  // one that starts with a video nobody can play is only listed from a playable entry on.
+  async ytPlaylistIds(list) {
+    for (let from = 0; from < 4; from++) {
+      const ids = await this.ytListFrom(list, from);
+      if (ids.length) return ids;
+    }
+    return [];
+  }
+  ytListFrom(list, from) {
     return this.ytApi().then((YT) => new Promise((res) => {
       const host = document.createElement('div');
       host.setAttribute('aria-hidden', 'true');
@@ -1217,7 +1235,7 @@ class Component extends DCLogic {
       };
       player = new YT.Player(el, {
         width: 200, height: 113,
-        playerVars: { listType: 'playlist', list: list },
+        playerVars: from ? { listType: 'playlist', list: list, index: from } : { listType: 'playlist', list: list },
         // A playlist YouTube won't embed reports an error and never lists its ids: stop waiting soon.
         events: { onReady: poll, onError: () => { left = Math.min(left, 8); poll(); } },
       });
@@ -1268,6 +1286,12 @@ class Component extends DCLogic {
       }
       if (v) {
         vids[key] = v;
+        got = true;
+        if (this._alive) this.setState({ vids: Object.assign({}, vids) });
+      } else if (vids[key] && (await this.ytGone(vids[key].id))) {
+        // Nothing could be found and the video shown last has since been deleted or made private:
+        // the tile goes back to the playlist rather than keep a dead link.
+        delete vids[key];
         got = true;
         if (this._alive) this.setState({ vids: Object.assign({}, vids) });
       }
