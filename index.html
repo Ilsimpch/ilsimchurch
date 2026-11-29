@@ -1149,6 +1149,11 @@ class Component extends DCLogic {
     fri: 'PL22_WjwmV4sYBN8MIT0vln2t7g62a4FLt',
     open: 'PL22_WjwmV4sa2rK_zbOB3EZQTohGOTyHo',
   };
+  // Everything the channel uploads, newest first (YouTube keeps this list itself), and the word
+  // that names each service in the channel's video titles. Together they stand in for a playlist
+  // YouTube won't hand over: see loadLatest.
+  uploads = 'UU5WnK8534aZbXfXVnx3OKng';
+  named = { sunday: /2\s*부/, open: /3\s*부/, wed: /수요/, fri: /금요/, dawn: /새벽/ };
   // Services whose tile has a stand-in thumbnail (.yt-poster-* in the styles): the channel's
   // standing title card for that service. 열린예배 has none — its cards change every week.
   posters = { sunday: true, wed: true, fri: true, dawn: true };
@@ -1156,12 +1161,17 @@ class Component extends DCLogic {
   // No server and no API key. YouTube's IFrame Player API lists a playlist's video ids
   // (newest first, as the channel keeps them) and the public oEmbed endpoint gives each
   // title. Sunday takes the newest 2부 service; a video that can't be shown is skipped.
+  // A playlist YouTube refuses to list is replaced by the channel's uploads, searched by title.
   // Results are kept so repeat visits show at once; after 5 minutes they are checked again.
   ytTitle(id) {
-    return fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((o) => (o && o.title) || null)
-      .catch(() => null);
+    const memo = this._ytTitles || (this._ytTitles = {});
+    if (!memo[id]) {
+      memo[id] = fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((o) => (o && o.title) || null)
+        .catch(() => null);
+    }
+    return memo[id];
   }
   ytApi() {
     const C = this.constructor;
@@ -1214,8 +1224,8 @@ class Component extends DCLogic {
       setTimeout(() => fin([]), 10000);
     })).catch(() => []);
   }
-  async ytLatest(list, want) {
-    const ids = (await this.ytPlaylistIds(list)).slice(0, 10);
+  // The first of these ids (newest first) that can be shown and, given `want`, whose title passes it.
+  async ytPick(ids, want) {
     for (const id of ids) {
       const title = await this.ytTitle(id);
       if (!title || (want && !want(title))) continue;
@@ -1243,11 +1253,19 @@ class Component extends DCLogic {
         if (Date.now() - c.t < 5 * 60 * 1000) return;
       }
     } catch (e) {}
-    const is2 = (t) => /2\s*부/.test(t);
+    const named = this.named;
     const vids = Object.assign({}, last);
     let got = false;
+    let uploads = null;
     for (const key of ['sunday', 'open', 'wed', 'fri', 'dawn']) {
-      const v = await this.ytLatest(this.playlists[key], key === 'sunday' ? is2 : null);
+      const ids = (await this.ytPlaylistIds(this.playlists[key])).slice(0, 10);
+      let v = await this.ytPick(ids, key === 'sunday' ? (t) => named.sunday.test(t) : null);
+      // When YouTube won't list a playlist (its embedding is switched off, say) or nothing in it
+      // can be shown, the channel's upload list stands in: its newest video titled for this service.
+      if (!v) {
+        if (!uploads) uploads = this.ytPlaylistIds(this.uploads).then((all) => all.slice(0, 20));
+        v = await this.ytPick(await uploads, (t) => named[key].test(t));
+      }
       if (v) {
         vids[key] = v;
         got = true;
