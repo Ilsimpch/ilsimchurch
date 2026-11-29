@@ -1625,15 +1625,14 @@ class Component extends DCLogic {
         ? `https://www.youtube.com/embed/${vids[key].id}`
         : `https://www.youtube.com/embed/videoseries?list=${playlists[key]}`;
     // Where each video tile links: a Tweaks ID if one is set, else the resolved newest video,
-    // else the playlist with playnext=1 — YouTube itself then opens the playlist's first
-    // (newest) video, so the link stays current even when nothing could be resolved.
-    // Sunday is the 2부 service only (3부 is 열린예배's, handled on its own): its playlist also
-    // holds 1부 and 3부, so an unresolved Sunday opens the playlist itself, never its newest upload.
+    // else the playlist's own page. Never playnext=1: that opens whatever sits first in the
+    // playlist, and when that entry is a deleted video the visitor lands on YouTube's error page.
+    // The playlist page hides such entries and lists the newest service on top.
     const link = (key, override) => override
       ? `https://www.youtube.com/watch?v=${override}`
       : vids[key]
         ? `https://www.youtube.com/watch?v=${vids[key].id}`
-        : `https://www.youtube.com/playlist?list=${playlists[key]}` + (key === 'sunday' ? '' : '&playnext=1');
+        : `https://www.youtube.com/playlist?list=${playlists[key]}`;
     // Thumbnails: the newest video's own (or the Tweaks ID's) once it is known, laid over the
     // tile's stand-in card, so a tile is never blank while YouTube is unresolved or unreachable.
     const thumb = (key, override) => {
