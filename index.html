@@ -547,7 +547,7 @@ textarea.input { min-height: 90px; resize: vertical; }
     <a href="#worship" onClick="{{ goWorship }}" aria-current="{{ curWorship }}">예배 안내</a>
     <a href="#sermon" onClick="{{ goSermon }}" aria-current="{{ curSermon }}">예배와 말씀</a>
     <a href="#depts" onClick="{{ goDepts }}" aria-current="{{ curDepts }}">부서소개</a>
-    <a href="#story" onClick="{{ goStory }}" aria-current="{{ curStory }}">일심 이야기</a>
+    <a href="#story" onClick="{{ goStory }}" aria-current="{{ curStory }}">교회 소식</a>
   </div>
 </nav>
 
@@ -1002,9 +1002,9 @@ textarea.input { min-height: 90px; resize: vertical; }
     </section>
   </sc-if>
 
-  <!-- ─── 일심 이야기 ─── -->
+  <!-- ─── 교회 소식 (the #story page: 소식 · 일정 · 앨범) ─── -->
   <sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
-    <section class="pg-head" data-screen-label="일심 이야기" style="padding: 84px 0 56px;">
+    <section class="pg-head" data-screen-label="교회 소식" style="padding: 84px 0 56px;">
       <h1 style="font-size: clamp(36px, 4.6vw, 60px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 22ch;">교회 소식과 함께한 순간들</h1>
     </section>
 
