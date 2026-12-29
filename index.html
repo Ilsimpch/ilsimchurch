@@ -6,7 +6,7 @@
 <title>일심교회</title>
 <meta name="description" content="대한예수교장로회 일심교회 — 서울 강남구 대치동. 예배 안내, 예배 영상, 교회 소식.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<script>window.ILSIM_ASSETS = ["hero-art-wide.webp", "hero-art.webp", "pastor-figure.webp", "pastor-portrait-cut.webp", "pastor-portrait.webp", "pastor-robe.webp", "pastor.webp", "poster-dawn.webp", "poster-fri.webp", "poster-sunday.webp", "poster-wed.webp"]; window.ILSIM_ALBUMS = {"key": "AIzaSyCl18gV0vKU-HoJ-379imb6rEIP1R2F79w", "root": "1PRjCb6mFbzt9rT3oD3eknA-QTlxf531T"};</script>
+<script>window.ILSIM_ASSETS = ["hero-art-wide.webp", "hero-art.webp", "pastor-figure.webp", "pastor-portrait-cut.webp", "pastor-portrait-suit-cut.webp", "pastor-portrait.webp", "pastor-robe.webp", "pastor.webp", "poster-dawn.webp", "poster-fri.webp", "poster-sunday.webp", "poster-wed.webp"]; window.ILSIM_ALBUMS = {"key": "AIzaSyCl18gV0vKU-HoJ-379imb6rEIP1R2F79w", "root": "1PRjCb6mFbzt9rT3oD3eknA-QTlxf531T"};</script>
 <script src="assets/react.production.min.js"></script>
 <script src="assets/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -1736,7 +1736,7 @@ class Component extends DCLogic {
       return { slot: !albumCfg, live: !!albumCfg, photo: photo, photoId: pid, label: name + (photo ? ' 사진' : '') };
     };
     // The pastor's card photo: head and shoulders from his robe photo, cut out on a clear ground (an upload here, a file under assets/ on the site).
-    const pastorPhoto = 'assets/pastor-portrait-cut.webp';
+    const pastorPhoto = 'assets/pastor-portrait-suit-cut.webp';
     // The home page shows the newest of the 교회 행사 folder (the ones that already have photos first).
     const homeDept = albumDepts.find((d) => d.indexOf('행사') >= 0) || '';
     const homePool = homeDept ? allAlbums.filter((a) => a.dept === homeDept) : allAlbums;
