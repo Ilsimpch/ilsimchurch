@@ -497,7 +497,8 @@ textarea.input { min-height: 90px; resize: vertical; }
     .dept-part .dept-verse cite { margin-top: 4px; font-size: 14px; }
     .dept-part p.dept-meet { padding: 0 0 6px; }
     .dept-meet strong { font-family: var(--font-heading); font-weight: 600; color: var(--color-text); }
-    .dept-b { font-weight: 700; color: var(--color-text); }
+    .dept-b { font-weight: 700; -webkit-text-stroke: 0.028em currentColor; color: var(--color-text); }
+    .dept-nb { white-space: nowrap; }
     @media (max-width: 899.98px) {
       .dept-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .dept-part.dept-wide { grid-column: auto; }
@@ -1056,7 +1057,7 @@ textarea.input { min-height: 90px; resize: vertical; }
               <div class="dept-part dept-wide">
                 <h3>{{ d.meetTitle }}</h3>
                 <sc-for list="{{ d.meets }}" as="m" hint-placeholder-count="3">
-                  <p class="dept-meet"><strong>{{ m.name }}</strong>{{ m.note }}</p>
+                  <p class="dept-meet"><strong>{{ m.name }}</strong><sc-for list="{{ m.noteRuns }}" as="r" hint-placeholder-count="1"><span class="{{ r.cls }}">{{ r.t }}</span></sc-for></p>
                 </sc-for>
               </div>
               <div class="dept-part">
@@ -1848,7 +1849,14 @@ class Component extends DCLogic {
     // 부서소개: the write-up a department has in place of the one line and three sentences 유치·아동부 keeps —
     // a line under its name, the verse it stands on, what it is, three things it does (each with its verse), 모임 안내, a word to newcomers.
     // No sentence here ends in a period (the page writes none). In a paragraph, ** … ** marks what matters most: those words are set bold.
-    const boldRuns = (text) => String(text || '').split('**').map((t, i) => ({ t: t, cls: i % 2 ? 'dept-b' : '' })).filter((r) => r.t);
+    // A word with a middle dot (중·고등부실) stays on one line.
+    const boldRuns = (text) => {
+      const runs = [];
+      String(text || '').split('**').forEach((part, i) => {
+        part.split(/(\S*·\S*)/).forEach((t, j) => { if (t) runs.push({ t: t, cls: ((i % 2 ? 'dept-b' : '') + (j % 2 ? ' dept-nb' : '')).trim() }); });
+      });
+      return runs;
+    };
     const youthStory = {
       lead: '혼자 믿지 않습니다 함께 지내며 같이 자랍니다',
       verse: '날마다 마음을 같이 하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고 하나님을 찬미하며 또 온 백성에게 칭송을 받으니 주께서 구원 받는 사람을 날마다 더하게 하시니라',
@@ -2055,7 +2063,7 @@ class Component extends DCLogic {
         const pages = albumCfg ? deptPages(d.name) : [];
         const rich = !!d.parts;
         return { ...d, rich: rich, plain: !rich, introRuns: rich ? boldRuns(d.intro) : [], helloRuns: rich ? boldRuns(d.hello) : [],
-          parts: rich ? d.parts.map((s) => ({ ...s, bodyRuns: boldRuns(s.body) })) : [], hidden: i !== this.state.dept, off: i !== this.state.dept ? 'is-off' : '', opacity: i === this.state.dept ? 1 : 0, slots: !albumCfg, live: !!albumCfg, pages: pages,
+          parts: rich ? d.parts.map((s) => ({ ...s, bodyRuns: boldRuns(s.body) })) : [], meets: rich ? d.meets.map((m) => ({ ...m, noteRuns: boldRuns(m.note) })) : [], hidden: i !== this.state.dept, off: i !== this.state.dept ? 'is-off' : '', opacity: i === this.state.dept ? 1 : 0, slots: !albumCfg, live: !!albumCfg, pages: pages,
           multi: pages.length > 1, none: !!albumCfg && !!st.albums && !pages.length };
       }),
       newsDate: albumCfg ? (newsDay && !isNaN(newsDay) ? newsDay.getFullYear() + '년 ' + (newsDay.getMonth() + 1) + '월 ' + newsDay.getDate() + '일 기준' : '') : '2026년 9월 27일 주보',
