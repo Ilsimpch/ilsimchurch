@@ -413,7 +413,10 @@ textarea.input { min-height: 90px; resize: vertical; }
   <style></style>
   <style>
     :root { --font-heading: "Gowun Batang", "Noto Serif KR", serif; --font-body: "Gowun Dodum", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-    html { scroll-behavior: smooth; }
+    /* The room of the scroll bar at the right edge is kept on every page, whether the page needs one or not.
+       부서소개 can be shorter than a tall window; without this the whole page sat half a scroll bar further right there. */
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+    @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
   .yt-tile:hover .yt-play, .yt-tile:focus-visible .yt-play { background: var(--color-accent-700) !important; }
   .yt-poster-sunday { background-image: url(assets/poster-sunday.webp); }
   .yt-poster-wed { background-image: url(assets/poster-wed.webp); }
@@ -472,6 +475,32 @@ textarea.input { min-height: 90px; resize: vertical; }
     .table thead th { font-size: 14.5px; letter-spacing: 0.06em; font-weight: 400; color: var(--color-neutral-700); }
     /* 섬기는 분들: a photo stands straight on the page, with no box behind it, so a cut-out with a clear ground shows the page through. The stand-in figure steps aside once the photo is in. */
     .m-face img.is-on ~ svg { display: none !important; }
+    /* 부서소개: the departments sit side by side and slide. Only the one on screen gives the page its height — the
+       others fold away once the slide is over — so one department's long write-up leaves no gap under the others. */
+    .dept-panel { flex: 0 0 100%; min-width: 0; padding: 0 0 28px; max-height: 30000px; overflow: hidden; transition: opacity 0.4s, max-height 0s linear 0s, visibility 0s linear 0s; }
+    .dept-panel.is-off { max-height: 0; visibility: hidden; transition: opacity 0.4s, max-height 0s linear 0.55s, visibility 0s linear 0.55s; }
+    /* 부서소개: a department's own write-up (청년부) — a line under its name, the verse it stands on, what it is,
+       three things it does (each with its verse), 모임 안내 and a word to newcomers */
+    .dept-lead { margin: 12px 0 0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; color: var(--color-neutral-900); }
+    .dept-story { margin-top: 36px; }
+    .dept-verse { margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--color-accent-700); }
+    .dept-verse p { margin: 0; max-width: 62ch; font-family: var(--font-heading); font-size: 18px; line-height: 32px; color: var(--color-text); }
+    .dept-verse cite { display: block; margin-top: 8px; font-style: normal; font-size: 15px; letter-spacing: 0.04em; color: var(--color-neutral-600); }
+    .dept-intro { margin: 26px 0 0; max-width: 70ch; font-size: 17px; line-height: 30px; color: var(--color-neutral-800); }
+    .dept-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(24px, 3.4vw, 48px); margin-top: 44px; }
+    .dept-part { min-width: 0; padding-top: 22px; border-top: 1px solid var(--color-divider); }
+    .dept-part.dept-wide { grid-column: span 2; }
+    .dept-part h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-accent-700); }
+    .dept-part p { margin: 0; font-size: 16.5px; line-height: 28px; color: var(--color-neutral-800); }
+    .dept-part .dept-verse { margin-top: 16px; padding-left: 14px; border-left-color: var(--color-neutral-300); }
+    .dept-part .dept-verse p { font-size: 15.5px; line-height: 26px; color: var(--color-neutral-700); }
+    .dept-part .dept-verse cite { margin-top: 4px; font-size: 14px; }
+    .dept-part p.dept-meet { padding: 0 0 6px; }
+    .dept-meet strong { font-family: var(--font-heading); font-weight: 600; color: var(--color-text); }
+    @media (max-width: 899.98px) {
+      .dept-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .dept-part.dept-wide { grid-column: auto; }
+    }
     @media (max-width: 640px) {
       body { font-size: 16px; line-height: 23px; }
       p, li, td, th, figcaption, blockquote { line-height: 1.45 !important; }
@@ -531,6 +560,17 @@ textarea.input { min-height: 90px; resize: vertical; }
       .m-photo .m-face { height: 100% !important; }
       .m-photo { max-width: 132px; }
       .dept-tabs { gap: 8px 18px !important; }
+      .m-sub p.dept-lead { font-size: 15px !important; line-height: 21px !important; margin-top: 6px !important; }
+      .dept-story { margin-top: 22px !important; }
+      .dept-verse { padding-left: 12px !important; }
+      .m-sub .dept-verse p { font-size: 13.5px !important; line-height: 21px !important; }
+      .m-sub .dept-verse cite { font-size: 11.5px !important; margin-top: 4px !important; }
+      .m-sub p.dept-intro { margin-top: 16px !important; }
+      .dept-cols { gap: 22px !important; margin-top: 26px !important; }
+      .dept-part { padding-top: 16px !important; }
+      .m-sub .dept-part h3 { font-size: 16px !important; line-height: 22px !important; margin-bottom: 8px !important; }
+      .m-sub .dept-part .dept-verse { margin-top: 10px !important; }
+      .m-sub .dept-part .dept-verse p { font-size: 12.5px !important; line-height: 19px !important; }
       .alb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
       .lb-btn { width: 40px; height: 40px; font-size: 26px; }
       .table th, .table td { padding: 10px 8px; font-size: 14px; }
@@ -947,9 +987,12 @@ textarea.input { min-height: 90px; resize: vertical; }
     <section style="padding: 0 0 84px; overflow: hidden;">
       <div style="display: flex; align-items: flex-start; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transform: translateX({{ deptOffset }});">
       <sc-for list="{{ depts }}" as="d" hint-placeholder-count="5">
-        <div id="{{ d.id }}" aria-hidden="{{ d.hidden }}" style="flex: 0 0 100%; min-width: 0; padding: 0 0 28px; transition: opacity 0.4s; opacity: {{ d.opacity }};">
+        <div id="{{ d.id }}" class="dept-panel {{ d.off }}" aria-hidden="{{ d.hidden }}" style="opacity: {{ d.opacity }};">
           <span style="display:block; font-size: 15px; letter-spacing: 0.08em; color: var(--color-accent-700); margin-bottom: 10px;">{{ d.group }}</span>
           <h2 style="font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin: 0; letter-spacing: -0.015em;">{{ d.name }}</h2>
+          <sc-if value="{{ d.rich }}" hint-placeholder-val="{{ false }}">
+            <p class="dept-lead">{{ d.lead }}</p>
+          </sc-if>
           <sc-if value="{{ d.slots }}" hint-placeholder-val="{{ true }}">
           <div class="m-2col" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px;">
             <sc-for list="{{ d.photos }}" as="ph" hint-placeholder-count="4">
@@ -988,10 +1031,40 @@ textarea.input { min-height: 90px; resize: vertical; }
             <p style="margin: 28px 0 0; font-size: 16.5px; color: var(--color-neutral-700);">사진을 준비하고 있습니다.</p>
           </sc-if>
           </sc-if>
+          <sc-if value="{{ d.plain }}" hint-placeholder-val="{{ true }}">
           <p style="margin: 28px 0 0; font-size: 17px; line-height: 28px; font-family: var(--font-heading); font-weight: 600;">{{ d.meta }}</p>
           <sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="3">
             <p style="margin: 6px 0 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-800); max-width: 64ch;">{{ l }}</p>
           </sc-for>
+          </sc-if>
+          <sc-if value="{{ d.rich }}" hint-placeholder-val="{{ false }}">
+          <!-- a department's own write-up (청년부), in place of the one line and three sentences above -->
+          <div class="dept-story">
+            <blockquote class="dept-verse"><p>“{{ d.verse }}”</p><cite>{{ d.verseRef }}</cite></blockquote>
+            <p class="dept-intro">{{ d.intro }}</p>
+            <div class="dept-cols">
+              <sc-for list="{{ d.parts }}" as="s" hint-placeholder-count="3">
+                <div class="dept-part">
+                  <h3>{{ s.title }}</h3>
+                  <p>{{ s.body }}</p>
+                  <blockquote class="dept-verse"><p>“{{ s.verse }}”</p><cite>{{ s.ref }}</cite></blockquote>
+                </div>
+              </sc-for>
+            </div>
+            <div class="dept-cols">
+              <div class="dept-part dept-wide">
+                <h3>{{ d.meetTitle }}</h3>
+                <sc-for list="{{ d.meets }}" as="m" hint-placeholder-count="3">
+                  <p class="dept-meet"><strong>{{ m.name }}</strong>{{ m.note }}</p>
+                </sc-for>
+              </div>
+              <div class="dept-part">
+                <h3>{{ d.helloTitle }}</h3>
+                <p>{{ d.hello }}</p>
+              </div>
+            </div>
+          </div>
+          </sc-if>
         </div>
       </sc-for>
       </div>
@@ -1346,6 +1419,7 @@ class Component extends DCLogic {
   // What the Drive folder holds:
   //   홈페이지 앨범 › (부서) › "2026.11 행사 이름" › photos   → an album (cover, 사진 n장, its own page)
   //   홈페이지 앨범 › (부서) › photo                          → shown on its own: file name + the day it was uploaded
+  //   홈페이지 앨범 › "교육부", "유치·아동부", "중고등부", "청년부" → one 목차 entry, 교육부 (albumGroup); 부서소개 shows each department's photos
   //   홈페이지 앨범 › "_섬기는 분들 사진" › "이름.jpg"         → that person's photo on 교회소개
   //   홈페이지 앨범 › "_주보" › "2026.11.15 주보.pdf"          → the 주보 list (newest first; PDF or picture)
   //   홈페이지 앨범 › Google Sheet "_교회 일정"                 → 교회 일정 rows: 날짜 | 끝나는 날 | 제목 | 시간·장소
@@ -1457,8 +1531,10 @@ class Component extends DCLogic {
       if (!this._alive) return;
       this.setState({ albums: albums, people: people, bulletins: bulletins, feed: feed, albumErr: false });
       this.saveAlbums(albums, people, bulletins, feed);
-      // every album's cover and count (the rows slide through all of them), the newest first
+      // every album's cover and count (the rows slide through all of them), the newest first — and every
+      // 교육부 album however old, because 부서소개 shows the photos inside them
       const want = albums.filter((a) => a.kind === 'album').slice(0, 60).map((a) => a.id);
+      albums.forEach((a) => { if (a.kind === 'album' && this.albumGroup(a.dept) === '교육부' && !want.includes(a.id)) want.push(a.id); });
       if (this.state.albumOpen && !want.includes(this.state.albumOpen)) want.push(this.state.albumOpen);
       await this.ensurePhotos(want, true);
     } catch (e) {
@@ -1489,7 +1565,10 @@ class Component extends DCLogic {
     this.setState({ albums: albums, photoRev: this.state.photoRev + 1 });
     this.saveAlbums(albums);
   }
-  albumsShown(s) { return (s.albums || []).filter((a) => !s.albumDept || a.dept === s.albumDept).slice(0, 96); }
+  // 교회 앨범 목차: the folders of the 교육부서 — "교육부" (what departments did together, teachers' events) and each
+  // department's own folder (유치·아동부, 중고등부, 청년부) — are one entry, 교육부. Any other folder (교회 행사 …) is its own entry.
+  albumGroup(dept) { return /교육|교회학교|주일학교|유치|유아|아동|어린이|초등|중고등|중등부|고등부|청소년|청년/.test(String(dept || '').replace(/[\s·ㆍ・.]/g, '')) ? '교육부' : (dept || ''); }
+  albumsShown(s) { return (s.albums || []).filter((a) => !s.albumDept || this.albumGroup(a.dept) === s.albumDept).slice(0, 96); }
   ensureShown() { this.ensurePhotos(this.albumsShown(this.state).filter((a) => a.kind === 'album' && a.count === undefined).map((a) => a.id)); }
   openAlbum(id) {
     return (e) => {
@@ -1721,7 +1800,11 @@ class Component extends DCLogic {
       open: a.kind === 'photo' ? this.lbShow(a.id, a.title) : this.openAlbum(a.id),
     });
     const albumDepts = allAlbums.map((a) => a.dept).filter((d, i, arr) => d && arr.indexOf(d) === i);
-    const albumInDept = allAlbums.filter((a) => !st.albumDept || a.dept === st.albumDept);
+    // 목차 (see albumGroup): 교회 행사 first, 교육부 next, any other folder after them
+    const groupRank = (g) => (g.indexOf('행사') >= 0 ? 0 : (g === '교육부' ? 1 : 2));
+    const albumGroups = allAlbums.map((a) => this.albumGroup(a.dept)).filter((g, i, arr) => g && arr.indexOf(g) === i)
+      .sort((a, b) => groupRank(a) - groupRank(b) || a.localeCompare(b, 'ko'));
+    const albumInDept = allAlbums.filter((a) => !st.albumDept || this.albumGroup(a.dept) === st.albumDept);
     const openA = allAlbums.find((a) => a.kind === 'album' && a.id === st.albumOpen) || null;
     const openPhotos = (openA && this._photos && this._photos[openA.id]) || null;
     const lbP = st.lbSolo ? { id: st.lbSolo.id } : (openPhotos && st.lb != null ? openPhotos[st.lb] : null);
@@ -1745,14 +1828,22 @@ class Component extends DCLogic {
     const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += Math.max(1, n)) out.push({ key: 'pg' + i, items: arr.slice(i, i + Math.max(1, n)) }); return out; };
     const plainName = (v) => String(v || '').replace(/[\s·ㆍ・.]/g, '');
     // 부서소개: every photo of the department — the ones dropped straight into its folder and the ones inside
-    // its event folders — newest first; each opens large.
+    // its event folders — newest first; each opens large. What departments did together is kept in the other
+    // 교육부 folders: there, an album or photo whose name mentions the department is the department's too
+    // ("중고등부·청년부 연합 수련회" shows on both pages; "청소년" is 중고등부, not 청년부).
+    const deptWords = { '유치아동부': /유치|유아|아동|어린이|초등/, '중고등부': /중고등|중등부|고등부|청소년/, '청년부': /청년/ };
+    const inDept = (a, name) => {
+      const key = plainName(name);
+      if (plainName(a.dept) === key) return true;
+      return this.albumGroup(a.dept) === '교육부' && !!deptWords[key] && deptWords[key].test(plainName(a.name));
+    };
     const deptPages = (name) => {
       const cards = [];
-      allAlbums.filter((a) => plainName(a.dept) === plainName(name)).forEach((a) => {
+      allAlbums.filter((a) => inDept(a, name)).forEach((a) => {
         if (a.kind === 'photo') cards.push({ ...albumCard(a), meta: a.date });
         else ((this._photos && this._photos[a.id]) || []).forEach((ph) => cards.push({ id: ph.id, title: a.title, meta: a.date, cover: this.driveImg(ph.id, 640), coverId: ph.id, empty: '', open: this.lbShow(ph.id, a.title) }));
       });
-      return chunk(cards.slice(0, 80), st.cols);
+      return chunk(cards.slice(0, 120), st.cols);
     };
     // 주보: files in the Drive folder "_주보" on the published site; the canvas keeps three sample rows.
     const noop = () => {};
@@ -1806,7 +1897,7 @@ class Component extends DCLogic {
       albumHomePages: chunk(homePick.map(albumCard), st.homeCols), albumHomeMulti: homePick.length > st.homeCols,
       carPrev: this.carStep(-1), carNext: this.carStep(1),
       albumListing: !!albumCfg && !openA, albumViewing: !!albumCfg && !!openA,
-      albumTabs: (albumDepts.length > 1 ? [''].concat(albumDepts) : []).map((d) => ({
+      albumTabs: (albumGroups.length > 1 ? [''].concat(albumGroups) : []).map((d) => ({
         label: d || '전체', go: this.pickAlbumDept(d), current: d === st.albumDept ? 'true' : undefined,
         color: d === st.albumDept ? 'var(--color-accent-700)' : 'var(--color-text)',
         underline: d === st.albumDept ? 'var(--color-accent-700)' : 'transparent',
@@ -1900,11 +1991,30 @@ class Component extends DCLogic {
           meta: '연령 : 중학교 1학년 – 고등학교 3학년 | 예배 : 주일 오전 11시 30분, 4층 중고등부실 | 담당교역자 : 박완수 부목사',
           lines: ['하나, 예배자로서 성경적 신앙고백과 가치관을 세우고 제자의 삶을 훈련합니다.', '하나, 소그룹에서 말씀과 삶을 나누며 진로와 신앙을 함께 고민합니다.', '하나, 부모님과 소통하며 다음 세대를 믿음 안에서 세워갑니다.'] },
         { id: 'dept-youth', group: '청년부', name: '청년부', photos: [1,2,3,4].map(n => ({ id: 'youth-' + n, file: '부서소개_청년부_' + n + '.jpg', src: pic('부서소개_청년부_' + n) })),
-          meta: '대상 : 대학생 · 직장 청년 | 예배 : 주일 오후 1시 30분, 본당 (주일 3부 예배 주관) | 담당교역자 : 이수철 부목사',
-          lines: ['하나, 청년기의 시작을 하나님 말씀으로 채워갑니다.', '하나, 찬양과 교제로 서로의 신앙을 세워갑니다.', '하나, 주일 3부 예배를 섬기며 예배하는 삶을 배웁니다.'] },
+          // the department's own write-up (shown in place of the one line and three sentences the others have)
+          lead: '혼자 믿지 않습니다. 함께 지내며 같이 자랍니다.',
+          verse: '날마다 마음을 같이 하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고 하나님을 찬미하며 또 온 백성에게 칭송을 받으니 주께서 구원 받는 사람을 날마다 더하게 하시니라',
+          verseRef: '사도행전 2:46–47',
+          intro: '일심교회 청년부는 대학생과 직장 청년이 함께 예배하고 함께 지내는 공동체입니다. 처음 교회는 날마다 마음을 같이하여 모였고, 주께서 그 모임에 사람을 더하셨습니다. 우리도 주일에 잠깐 만나고 흩어지는 모임이 아니라, 삶을 나누는 가운데 믿음이 같이 자라는 공동체가 되려 합니다.',
+          parts: [
+            { title: '함께 예배합니다', body: '주일 3부 예배를 청년들이 직접 섬기며 드립니다. 예배는 혼자 드리고 돌아가는 시간이 아니라, 서로를 돌아보고 격려하는 자리입니다.',
+              verse: '서로 돌아보아 사랑과 선행을 격려하며 모이기를 폐하는 어떤 사람들의 습관과 같이 하지 말고 오직 권하여 그 날이 가까움을 볼수록 더욱 그리하자', ref: '히브리서 10:24–25' },
+            { title: '삶을 함께 나눕니다', body: '예배가 끝나도 흩어지지 않습니다. 언제든지 교회에 와서 같이 먹고 이야기하며 지내고, 그렇게 쌓인 관계 안에서 믿음이 자랍니다.',
+              verse: '우리가 이같이 너희를 사모하여 하나님의 복음으로만 아니라 우리 목숨까지 너희에게 주기를 즐겨함은 너희가 우리의 사랑하는 자 됨이니라', ref: '데살로니가전서 2:8' },
+            { title: '서로를 위해 기도합니다', body: '혼자 기도하고 혼자 회개하는 데서 그치지 않습니다. 학업과 직장, 진로의 고민을 내놓고 서로를 위해 기도합니다.',
+              verse: '이러므로 너희 죄를 서로 고하며 병 낫기를 위하여 서로 기도하라 의인의 간구는 역사하는 힘이 많으니라', ref: '야고보서 5:16' },
+          ],
+          meetTitle: '모임 안내',
+          meets: [
+            { name: '주일 3부 예배', note: ' : 주일 오후 1시 30분, 본당 (말씀 이수철 부목사)' },
+            { name: '셀 모임', note: '' },
+            { name: '봄·가을 체육대회, 여름·겨울 수련회', note: '' },
+          ],
+          helloTitle: '처음 오시는 분께',
+          hello: '처음이어도, 오랜만이어도 괜찮습니다. 주일 오후 1시 30분, 본당에서 기다리겠습니다.' },
       ].map((d, i) => {
         const pages = albumCfg ? deptPages(d.name) : [];
-        return { ...d, hidden: i !== this.state.dept, opacity: i === this.state.dept ? 1 : 0, slots: !albumCfg, live: !!albumCfg, pages: pages,
+        return { ...d, rich: !!d.parts, plain: !d.parts, hidden: i !== this.state.dept, off: i !== this.state.dept ? 'is-off' : '', opacity: i === this.state.dept ? 1 : 0, slots: !albumCfg, live: !!albumCfg, pages: pages,
           multi: pages.length > 1, none: !!albumCfg && !!st.albums && !pages.length };
       }),
       newsDate: albumCfg ? (newsDay && !isNaN(newsDay) ? newsDay.getFullYear() + '년 ' + (newsDay.getMonth() + 1) + '월 ' + newsDay.getDate() + '일 기준' : '') : '2026년 9월 27일 주보',
