@@ -663,7 +663,7 @@ textarea.input { min-height: 90px; resize: vertical; }
               <span style="font-family: var(--font-heading); font-weight: 600; font-size: 17px; white-space: nowrap;">{{ r.time }}</span>
             </p>
           </sc-for>
-          <p style="margin: 20px 0 0; font-size: 15px; color: var(--color-neutral-700);">교회학교 예배 시간은 <a href="#worship" onClick="{{ goWorship }}">예배 안내</a>에서 볼 수 있습니다.</p>
+          <p style="margin: 20px 0 0; font-size: 15px; color: var(--color-neutral-700);">교회학교 예배 시간은 <a href="#worship" onClick="{{ goWorship }}">예배 안내</a>에서 볼 수 있습니다</p>
           </div>
         </div>
       </div>
@@ -684,7 +684,7 @@ textarea.input { min-height: 90px; resize: vertical; }
           </div>
         </sc-for>
         <sc-if value="{{ scheduleNone }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">예정된 일정이 없습니다.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">예정된 일정이 없습니다</p>
         </sc-if>
         </div>
       </div>
@@ -692,7 +692,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         <h2 class="m-kicker" style="display: block; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent-800); margin: 0 0 18px;">교회 소식</h2>
         <div class="sec-body">
         <sc-if value="{{ newsNone }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0 0 16px; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">새 소식이 없습니다.</p>
+          <p style="margin: 0 0 16px; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">새 소식이 없습니다</p>
         </sc-if>
         <sc-for list="{{ newsHome }}" as="n" hint-placeholder-count="4">
           <div class="m-news" style="padding: 0 0 16px;">
@@ -735,7 +735,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         </sc-if>
       </div>
       <sc-if value="{{ albumErr }}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; font-size: 16.5px; color: var(--color-neutral-700);">앨범을 불러오지 못했습니다. <a href="{{ albumDriveHref }}" target="_blank" rel="noopener">구글 드라이브에서 보기 ↗</a></p>
+        <p style="margin: 0; font-size: 16.5px; color: var(--color-neutral-700);">앨범을 불러오지 못했습니다 <a href="{{ albumDriveHref }}" target="_blank" rel="noopener">구글 드라이브에서 보기 ↗</a></p>
       </sc-if>
       </sc-if>
       <sc-if value="{{ albumSlots }}" hint-placeholder-val="{{ true }}">
@@ -760,15 +760,15 @@ textarea.input { min-height: 90px; resize: vertical; }
   <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
     <section class="pg-head" data-screen-label="교회소개" style="padding: 84px 0 56px;">
       <h1 style="font-size: clamp(36px, 4.6vw, 60px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; text-wrap: balance;">내 집은 만민이 기도하는 집이라</h1>
-      <p style="font-size: 17px; max-width: 58ch; margin: 28px 0 0;">일심교회는 대한예수교장로회(통합) 강남노회에 속한 교회로, 서울 강남구 대치동 은마아파트 후문에 있습니다. 김은종 위임목사가 시무하고 있습니다.</p>
+      <p style="font-size: 17px; max-width: 58ch; margin: 28px 0 0;">일심교회는 대한예수교장로회(통합) 강남노회에 속한 교회로, 서울 강남구 대치동 은마아파트 후문에 있습니다 김은종 위임목사가 시무하고 있습니다</p>
     </section>
 
     <!-- 인사말: words only, across the whole width (the pastor's photo is on his own row of 섬기는 분들 below) -->
     <section style="padding: 0 0 70px;">
       <h2 style="font-size: 28px; line-height: 1.3; margin: 0; letter-spacing: -0.015em;">인사말</h2>
-      <p style="font-size: 16.5px; margin: 20px 0 0; color: var(--color-neutral-800);">지치고 분주한 일상 속에서 잠시 걸음을 멈추고, 마음이 쉴 수 있는 곳을 찾고 계셨나요? 우리 교회는 “내 집은 만민이 기도하는 집이라”(이사야 56:7)는 약속의 말씀 위에 세워진 믿음의 가족 공동체입니다.</p>
-      <p style="font-size: 16.5px; margin: 14px 0 0; color: var(--color-neutral-800);">주님 앞에 나아가고 싶은 마음이 들 때면 언제든 발걸음하실 수 있도록, 우리 교회는 새벽 5시부터 밤 11시까지 활짝 열려 있습니다. 누구든지 있는 모습 그대로 찾아와 주님 앞에 마음을 쏟아놓을 수 있는 곳, 기도를 통해 다시 살아갈 힘을 얻는 포근한 영적 안식처가 되기를 바랍니다. 담임목사로서 성도님들을 위해 함께 기도하며 회복과 치유, 평안의 은혜를 함께 나누는 목회를 이어가겠습니다.</p>
-      <p style="font-size: 16.5px; margin: 14px 0 0; color: var(--color-neutral-800);">새벽을 깨우는 이른 시간부터 하루를 마무리하는 늦은 밤까지 열려 있는 우리 교회의 문처럼, 여러분의 마음을 향해 주님의 사랑도 늘 열려 있습니다. 이곳에서 우리 주님의 따뜻한 위로와 새 힘을 얻어가시기를 바라며, 성도님들의 삶과 가정 위에 하나님의 은혜와 평강이 가득하기를 기도합니다.</p>
+      <p style="font-size: 16.5px; margin: 20px 0 0; color: var(--color-neutral-800);">지치고 분주한 일상 속에서 잠시 걸음을 멈추고, 마음이 쉴 수 있는 곳을 찾고 계셨나요? 우리 교회는 “내 집은 만민이 기도하는 집이라”(이사야 56:7)는 약속의 말씀 위에 세워진 믿음의 가족 공동체입니다</p>
+      <p style="font-size: 16.5px; margin: 14px 0 0; color: var(--color-neutral-800);">주님 앞에 나아가고 싶은 마음이 들 때면 언제든 발걸음하실 수 있도록, 우리 교회는 새벽 5시부터 밤 11시까지 활짝 열려 있습니다 누구든지 있는 모습 그대로 찾아와 주님 앞에 마음을 쏟아놓을 수 있는 곳, 기도를 통해 다시 살아갈 힘을 얻는 포근한 영적 안식처가 되기를 바랍니다 담임목사로서 성도님들을 위해 함께 기도하며 회복과 치유, 평안의 은혜를 함께 나누는 목회를 이어가겠습니다</p>
+      <p style="font-size: 16.5px; margin: 14px 0 0; color: var(--color-neutral-800);">새벽을 깨우는 이른 시간부터 하루를 마무리하는 늦은 밤까지 열려 있는 우리 교회의 문처럼, 여러분의 마음을 향해 주님의 사랑도 늘 열려 있습니다 이곳에서 우리 주님의 따뜻한 위로와 새 힘을 얻어가시기를 바라며, 성도님들의 삶과 가정 위에 하나님의 은혜와 평강이 가득하기를 기도합니다</p>
       <p style="font-size: 16.5px; margin: 28px 0 0; text-align: right;">일심교회 위임목사 <strong style="font-family: var(--font-heading);">김은종</strong></p>
       <p style="font-size: 16px; margin: 4px 0 0; text-align: right;"><a href="mailto:joshua1382@hanmail.net">joshua1382@hanmail.net</a></p>
     </section>
@@ -817,7 +817,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         <div>
           <span style="display:block; font-size: 15px; letter-spacing: 0.08em; color: var(--color-neutral-700); margin-bottom: 14px;">오시는 길</span>
           <p style="margin: 0; font-size: 19px; line-height: 30px;">서울특별시 강남구 삼성로58길 35<br>(대치동 991-5) 일심교회</p>
-          <p style="margin: 14px 0 0; font-size: 16.5px; color: var(--color-neutral-800);">대치동 은마아파트 후문 쪽에 있습니다.</p>
+          <p style="margin: 14px 0 0; font-size: 16.5px; color: var(--color-neutral-800);">대치동 은마아파트 후문 쪽에 있습니다</p>
           <p style="margin: 20px 0 0; font-size: 16.5px; line-height: 28px; color: var(--color-neutral-800);">전화 02-539-1009, 02-539-1374<br>팩스 02-539-1373<br>이메일 <a href="mailto:ispch@hanmail.net">ispch@hanmail.net</a></p>
         </div>
         <div style="aspect-ratio: 16 / 10; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden;">
@@ -832,7 +832,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   <sc-if value="{{ isWorship }}" hint-placeholder-val="{{ false }}">
     <section class="pg-head" data-screen-label="예배" style="padding: 84px 0 56px;">
       <h1 style="font-size: clamp(36px, 4.6vw, 60px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 22ch;">예배 안내</h1>
-      <p style="font-size: 17px; margin: 28px 0 0;">모든 예배는 본당에서 드립니다. 처음 오시는 분은 안내위원에게 말씀해 주세요.</p>
+      <p style="font-size: 17px; margin: 28px 0 0;">모든 예배는 본당에서 드립니다 처음 오시는 분은 안내위원에게 말씀해 주세요</p>
     </section>
 
     <section style="padding: 0 0 56px;">
@@ -896,7 +896,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         </sc-if>
       </div>
       <sc-if value="{{ bulletinNone }}" hint-placeholder-val="{{ false }}">
-        <p style="margin: 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">아직 올라온 주보가 없습니다.</p>
+        <p style="margin: 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">아직 올라온 주보가 없습니다</p>
       </sc-if>
     </section>
 
@@ -906,7 +906,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   <sc-if value="{{ isSermon }}" hint-placeholder-val="{{ false }}">
     <section class="pg-head" data-screen-label="예배와 말씀" style="padding: 84px 0 56px;">
       <h1 style="font-size: clamp(36px, 4.6vw, 60px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">예배와 말씀</h1>
-      <p class="m-wrap" style="font-size: 17px; margin: 28px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">주일 예배와 주중 예배·기도회 영상을 다시 볼 수 있습니다. 매주 예배 후 새 영상이 올라옵니다.</p>
+      <p class="m-wrap" style="font-size: 17px; margin: 28px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">주일 예배와 주중 예배·기도회 영상을 다시 볼 수 있습니다 매주 예배 후 새 영상이 올라옵니다</p>
     </section>
 
     <section style="padding: 0 0 84px;">
@@ -972,7 +972,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   <sc-if value="{{ isDepts }}" hint-placeholder-val="{{ false }}">
     <section class="pg-head" data-screen-label="부서소개" style="padding: 84px 0 56px;">
       <h1 class="m-wrap" style="font-size: clamp(36px, 4.6vw, 60px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; white-space: nowrap;">다음 세대와 함께 자라는 교회</h1>
-      <p style="font-size: 17px; margin: 28px 0 0;">유치·아동부부터 청년부까지, 각 부서가 세대에 맞는 예배와 교육으로 믿음을 이어갑니다.</p>
+      <p style="font-size: 17px; margin: 28px 0 0;">유치·아동부부터 청년부까지, 각 부서가 세대에 맞는 예배와 교육으로 믿음을 이어갑니다</p>
       <div class="dept-tabs" style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 42px; padding: 14px 0; border-top: 2px solid var(--color-text); border-bottom: 1px solid var(--color-text);">
         <sc-for list="{{ deptTabs }}" as="t" hint-placeholder-count="3">
           <a href="{{ t.href }}" onClick="{{ t.go }}" aria-current="{{ t.current }}" style="font-size: 17px; line-height: 28px; font-family: var(--font-heading); font-weight: 600; color: {{ t.color }}; border-bottom: 2px solid {{ t.underline }}; padding-bottom: 2px;" style-hover="color: var(--color-accent-700);">{{ t.label }}</a>
@@ -1028,7 +1028,7 @@ textarea.input { min-height: 90px; resize: vertical; }
             </sc-if>
           </div>
           <sc-if value="{{ d.none }}" hint-placeholder-val="{{ false }}">
-            <p style="margin: 28px 0 0; font-size: 16.5px; color: var(--color-neutral-700);">사진을 준비하고 있습니다.</p>
+            <p style="margin: 28px 0 0; font-size: 16.5px; color: var(--color-neutral-700);">사진을 준비하고 있습니다</p>
           </sc-if>
           </sc-if>
           <sc-if value="{{ d.plain }}" hint-placeholder-val="{{ true }}">
@@ -1114,7 +1114,7 @@ textarea.input { min-height: 90px; resize: vertical; }
           </div>
         </sc-for>
         <sc-if value="{{ scheduleNone }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">예정된 일정이 없습니다.</p>
+          <p style="margin: 0; font-size: 16.5px; line-height: 26px; color: var(--color-neutral-700);">예정된 일정이 없습니다</p>
         </sc-if>
       </div>
     </section>
@@ -1152,10 +1152,10 @@ textarea.input { min-height: 90px; resize: vertical; }
         </sc-if>
         </div>
         <sc-if value="{{ albumNone }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 16.5px; color: var(--color-neutral-700);">아직 올라온 앨범이 없습니다.</p>
+          <p style="margin: 0; font-size: 16.5px; color: var(--color-neutral-700);">아직 올라온 앨범이 없습니다</p>
         </sc-if>
         <sc-if value="{{ albumErr }}" hint-placeholder-val="{{ false }}">
-          <p style="margin: 0; font-size: 16.5px; color: var(--color-neutral-700);">앨범을 불러오지 못했습니다. <a href="{{ albumDriveHref }}" target="_blank" rel="noopener">구글 드라이브에서 보기 ↗</a></p>
+          <p style="margin: 0; font-size: 16.5px; color: var(--color-neutral-700);">앨범을 불러오지 못했습니다 <a href="{{ albumDriveHref }}" target="_blank" rel="noopener">구글 드라이브에서 보기 ↗</a></p>
         </sc-if>
       </sc-if>
       <sc-if value="{{ albumViewing }}" hint-placeholder-val="{{ false }}">
@@ -1183,7 +1183,7 @@ textarea.input { min-height: 90px; resize: vertical; }
           </figure>
         </sc-for>
       </div>
-      <p style="margin: 20px 0 0; font-size: 15px; color: var(--color-neutral-700);">사진을 각 칸에 끌어다 놓으면 바뀝니다.</p>
+      <p style="margin: 20px 0 0; font-size: 15px; color: var(--color-neutral-700);">사진을 각 칸에 끌어다 놓으면 바뀝니다</p>
       </sc-if>
     </section>
   </sc-if>
@@ -1567,6 +1567,10 @@ class Component extends DCLogic {
   }
   // 교회 앨범 목차: the folders of the 교육부서 — "교육부" (what departments did together, teachers' events) and each
   // department's own folder (유치·아동부, 중고등부, 청년부) — are one entry, 교육부. Any other folder (교회 행사 …) is its own entry.
+  // 홈페이지에는 마침표를 적지 않는다. 시트에서 온 글(교회 소식 · 교회 일정)도 문장을 끝내는 마침표는 빼고 보여 준다:
+  // a period after a Korean word, a closing bracket or a quote, before a space or the end. The points of a date (10. 4),
+  // a number (1.5) or an address (a@b.net) are not sentence ends and stay.
+  noDot(v) { return String(v == null ? '' : v).replace(/([가-힣)\]”’'"])\.(?=\s|$|[)\]”’'"])/g, '$1'); }
   albumGroup(dept) { return /교육|교회학교|주일학교|유치|유아|아동|어린이|초등|중고등|중등부|고등부|청소년|청년/.test(String(dept || '').replace(/[\s·ㆍ・.]/g, '')) ? '교육부' : (dept || ''); }
   albumsShown(s) { return (s.albums || []).filter((a) => !s.albumDept || this.albumGroup(a.dept) === s.albumDept).slice(0, 96); }
   ensureShown() { this.ensurePhotos(this.albumsShown(this.state).filter((a) => a.kind === 'album' && a.count === undefined).map((a) => a.id)); }
@@ -1792,9 +1796,11 @@ class Component extends DCLogic {
     const albumCfg = this.albumCfg();
     const st = this.state;
     const allAlbums = st.albums || [];
+    // a card names the folder it is in; the folder 중고등부 goes by the department's name as this page writes it
+    const deptLabel = (d) => (String(d || '').replace(/[\s·ㆍ・.]/g, '') === '중고등부' ? '중·고등부' : d);
     const albumCard = (a) => ({
       id: a.id, title: a.title,
-      meta: [a.date, a.dept, a.kind === 'album' && a.count ? '사진 ' + a.count + '장' : ''].filter(Boolean).join(' · '),
+      meta: [a.date, deptLabel(a.dept), a.kind === 'album' && a.count ? '사진 ' + a.count + '장' : ''].filter(Boolean).join(' · '),
       cover: a.cover ? this.driveImg(a.cover, 640) : '', coverId: a.cover || '',
       empty: a.count === 0 ? '사진 준비 중' : '',
       open: a.kind === 'photo' ? this.lbShow(a.id, a.title) : this.openAlbum(a.id),
@@ -1827,6 +1833,26 @@ class Component extends DCLogic {
     // sliding rows: the cards cut into screenfuls
     const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += Math.max(1, n)) out.push({ key: 'pg' + i, items: arr.slice(i, i + Math.max(1, n)) }); return out; };
     const plainName = (v) => String(v || '').replace(/[\s·ㆍ・.]/g, '');
+    // 부서소개 › 중·고등부 · 청년부: one write-up for both (shown in place of the one line and three sentences 유치·아동부 has).
+    // What differs is who they are, the service they worship in, and when, where and with whom; the rest and the verses read the same.
+    const storyOf = (o) => ({
+      lead: '혼자 믿지 않습니다 함께 지내며 같이 자랍니다',
+      verse: '날마다 마음을 같이 하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고 하나님을 찬미하며 또 온 백성에게 칭송을 받으니 주께서 구원 받는 사람을 날마다 더하게 하시니라',
+      verseRef: '사도행전 2:46–47',
+      intro: '일심교회 ' + o.name + '는 ' + o.people + '이 함께 예배하고 함께 지내는 공동체입니다 처음 교회는 날마다 마음을 같이하여 모였고, 주께서 그 모임에 사람을 더하셨습니다 우리도 주일에 잠깐 만나고 흩어지는 모임이 아니라, 삶을 나누는 가운데 믿음이 같이 자라는 공동체가 되려 합니다',
+      parts: [
+        { title: '함께 예배합니다', body: o.service + '를 ' + o.who + '이 직접 섬기며 드립니다 예배는 혼자 드리고 돌아가는 시간이 아니라, 서로를 돌아보고 격려하는 자리입니다',
+          verse: '서로 돌아보아 사랑과 선행을 격려하며 모이기를 폐하는 어떤 사람들의 습관과 같이 하지 말고 오직 권하여 그 날이 가까움을 볼수록 더욱 그리하자', ref: '히브리서 10:24–25' },
+        { title: '삶을 함께 나눕니다', body: '예배가 끝나도 흩어지지 않습니다 언제든지 교회에 와서 같이 먹고 이야기하며 지내고, 그렇게 쌓인 관계 안에서 믿음이 자랍니다',
+          verse: '우리가 이같이 너희를 사모하여 하나님의 복음으로만 아니라 우리 목숨까지 너희에게 주기를 즐겨함은 너희가 우리의 사랑하는 자 됨이니라', ref: '데살로니가전서 2:8' },
+        { title: '서로를 위해 기도합니다', body: '혼자 기도하고 혼자 회개하는 데서 그치지 않습니다 ' + o.cares + '의 고민을 내놓고 서로를 위해 기도합니다',
+          verse: '이러므로 너희 죄를 서로 고하며 병 낫기를 위하여 서로 기도하라 의인의 간구는 역사하는 힘이 많으니라', ref: '야고보서 5:16' },
+      ],
+      meetTitle: '모임 안내',
+      meets: [{ name: o.service, note: ' : ' + o.when + ', ' + o.place + ' (' + o.by + ')' }, { name: '셀 모임', note: '' }, { name: 'OneMind 찬양팀', note: '' }],
+      helloTitle: '처음 오시는 분께',
+      hello: '처음이어도, 오랜만이어도 괜찮습니다 ' + o.when + ', ' + o.place + '에서 기다리겠습니다',
+    });
     // 부서소개: every photo of the department — the ones dropped straight into its folder and the ones inside
     // its event folders — newest first; each opens large. What departments did together is kept in the other
     // 교육부 folders: there, an album or photo whose name mentions the department is the department's too
@@ -1870,10 +1896,10 @@ class Component extends DCLogic {
     const monthDay = (d) => (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
     const liveSchedule = ((feed && feed.schedule) || []).map((r) => {
       const a = parseDay(r[0]); const b = parseDay(r[1]);
-      return a && r[2] ? { a: a, b: b && b > a ? b : null, title: r[2], when: r[3] || '' } : null;
+      return a && r[2] ? { a: a, b: b && b > a ? b : null, title: this.noDot(r[2]), when: this.noDot(r[3] || '') } : null;
     }).filter((e) => e && (e.b || e.a) >= today0).sort((x, y) => x.a - y.a)
       .map((e) => ({ date: monthDay(e.a), title: e.title, when: [e.b ? monthDay(e.b) + '까지' : '', e.when].filter(Boolean).join(' · ') }));
-    const liveNewsRows = ((feed && feed.news) || []).filter((r) => r[1]);
+    const liveNewsRows = ((feed && feed.news) || []).filter((r) => r[1]).map((r) => r.map((c) => this.noDot(c)));
     const liveNewsGroups = [];
     liveNewsRows.forEach((r) => {
       const name = r[0] || '알림';
@@ -1906,12 +1932,12 @@ class Component extends DCLogic {
       albumNone: !!albumCfg && !!st.albums && !albumInDept.length && !st.albumErr,
       albumShowMore: this.albumShowMore, albumBack: this.albumBack,
       albumTitle: openA ? openA.title : '',
-      albumMeta: openA ? [openA.date, openA.dept, openPhotos && openPhotos.length ? '사진 ' + openPhotos.length + '장' : ''].filter(Boolean).join(' · ') : '',
+      albumMeta: openA ? [openA.date, deptLabel(openA.dept), openPhotos && openPhotos.length ? '사진 ' + openPhotos.length + '장' : ''].filter(Boolean).join(' · ') : '',
       albumPhotos: (openPhotos || []).map((ph, i) => ({
         id: ph.id, src: this.driveImg(ph.id, 480), href: 'https://drive.google.com/file/d/' + ph.id + '/view',
         alt: (openA ? openA.title : '') + ' 사진 ' + (i + 1), open: this.lbSet(i),
       })),
-      albumNote: !openA ? '' : !openPhotos ? '사진을 불러오는 중입니다…' : openPhotos.length ? '' : '아직 사진이 없습니다. 곧 올리겠습니다.',
+      albumNote: !openA ? '' : !openPhotos ? '사진을 불러오는 중입니다…' : openPhotos.length ? '' : '아직 사진이 없습니다 곧 올리겠습니다',
       lbOpen: !!lbP, lbSrc: lbP ? this.driveImg(lbP.id, lbRead ? 2400 : 1600) : '', lbId: lbP ? lbP.id : '', lbMode: lbRead ? 'lb-read' : '',
       lbAlt: st.lbSolo ? st.lbSolo.title : (lbP && openA ? openA.title + ' 사진 ' + (st.lb + 1) : ''),
       lbCount: st.lbSolo ? st.lbSolo.title : (lbP ? (st.lb + 1) + ' / ' + openPhotos.length : ''),
@@ -1971,10 +1997,10 @@ class Component extends DCLogic {
       ],
       schoolRows: [
         { name: '유치·아동부', time: '주일 오전 11시', place: '3층 유치부실 · 아동부실' },
-        { name: '중고등부', time: '주일 오전 11시 30분', place: '4층 중고등부실' },
+        { name: '중·고등부', time: '주일 오전 11시', place: '4층 중·고등부실' },
         { name: '청년부', time: '주일 오후 1시 30분', place: '본당' },
       ],
-      deptTabs: ['유치·아동부', '중고등부', '청년부'].map((label, i) => ({
+      deptTabs: ['유치·아동부', '중·고등부', '청년부'].map((label, i) => ({
         label, href: '#depts', go: this.pickDept(i),
         current: i === this.state.dept ? 'true' : undefined,
         color: i === this.state.dept ? 'var(--color-accent-700)' : 'var(--color-text)',
@@ -1986,32 +2012,11 @@ class Component extends DCLogic {
       depts: [
         { id: 'dept-kinder-elem', group: '교회학교', name: '유치·아동부', photos: [1,2,3,4].map(n => ({ id: 'kinderelem-' + n, file: '부서소개_유치아동부_' + n + '.jpg', src: pic('부서소개_유치아동부_' + n) })),
           meta: '연령 : 만 3세 – 초등학교 6학년 | 예배 : 주일 오전 11시, 3층 유치부실 · 아동부실 | 담당교역자 : 박완수 부목사 · 염스람 교육전도사',
-          lines: ['하나, 찬양과 말씀, 놀이와 분반 공부로 하나님을 만나고 신앙의 기초를 세웁니다.', '하나, 함께 예배하고 함께 놀며 믿음의 우정을 쌓습니다.', '하나, 부모님과 소통하며 하나님의 자녀로 양육합니다.'] },
-        { id: 'dept-middle', group: '교회학교', name: '중고등부', photos: [1,2,3,4].map(n => ({ id: 'middle-' + n, file: '부서소개_중고등부_' + n + '.jpg', src: pic('부서소개_중고등부_' + n) })),
-          meta: '연령 : 중학교 1학년 – 고등학교 3학년 | 예배 : 주일 오전 11시 30분, 4층 중고등부실 | 담당교역자 : 박완수 부목사',
-          lines: ['하나, 예배자로서 성경적 신앙고백과 가치관을 세우고 제자의 삶을 훈련합니다.', '하나, 소그룹에서 말씀과 삶을 나누며 진로와 신앙을 함께 고민합니다.', '하나, 부모님과 소통하며 다음 세대를 믿음 안에서 세워갑니다.'] },
+          lines: ['하나, 찬양과 말씀, 놀이와 분반 공부로 하나님을 만나고 신앙의 기초를 세웁니다', '하나, 함께 예배하고 함께 놀며 믿음의 우정을 쌓습니다', '하나, 부모님과 소통하며 하나님의 자녀로 양육합니다'] },
+        { id: 'dept-middle', group: '교회학교', name: '중·고등부', photos: [1,2,3,4].map(n => ({ id: 'middle-' + n, file: '부서소개_중고등부_' + n + '.jpg', src: pic('부서소개_중고등부_' + n) })),
+          ...storyOf({ name: '중·고등부', people: '중학생과 고등학생', service: '주일 11시 예배', who: '학생들', cares: '학업과 진로', when: '주일 오전 11시', place: '4층 중·고등부실', by: '담당 박완수 부목사' }) },
         { id: 'dept-youth', group: '청년부', name: '청년부', photos: [1,2,3,4].map(n => ({ id: 'youth-' + n, file: '부서소개_청년부_' + n + '.jpg', src: pic('부서소개_청년부_' + n) })),
-          // the department's own write-up (shown in place of the one line and three sentences the others have)
-          lead: '혼자 믿지 않습니다. 함께 지내며 같이 자랍니다.',
-          verse: '날마다 마음을 같이 하여 성전에 모이기를 힘쓰고 집에서 떡을 떼며 기쁨과 순전한 마음으로 음식을 먹고 하나님을 찬미하며 또 온 백성에게 칭송을 받으니 주께서 구원 받는 사람을 날마다 더하게 하시니라',
-          verseRef: '사도행전 2:46–47',
-          intro: '일심교회 청년부는 대학생과 직장 청년이 함께 예배하고 함께 지내는 공동체입니다. 처음 교회는 날마다 마음을 같이하여 모였고, 주께서 그 모임에 사람을 더하셨습니다. 우리도 주일에 잠깐 만나고 흩어지는 모임이 아니라, 삶을 나누는 가운데 믿음이 같이 자라는 공동체가 되려 합니다.',
-          parts: [
-            { title: '함께 예배합니다', body: '주일 3부 예배를 청년들이 직접 섬기며 드립니다. 예배는 혼자 드리고 돌아가는 시간이 아니라, 서로를 돌아보고 격려하는 자리입니다.',
-              verse: '서로 돌아보아 사랑과 선행을 격려하며 모이기를 폐하는 어떤 사람들의 습관과 같이 하지 말고 오직 권하여 그 날이 가까움을 볼수록 더욱 그리하자', ref: '히브리서 10:24–25' },
-            { title: '삶을 함께 나눕니다', body: '예배가 끝나도 흩어지지 않습니다. 언제든지 교회에 와서 같이 먹고 이야기하며 지내고, 그렇게 쌓인 관계 안에서 믿음이 자랍니다.',
-              verse: '우리가 이같이 너희를 사모하여 하나님의 복음으로만 아니라 우리 목숨까지 너희에게 주기를 즐겨함은 너희가 우리의 사랑하는 자 됨이니라', ref: '데살로니가전서 2:8' },
-            { title: '서로를 위해 기도합니다', body: '혼자 기도하고 혼자 회개하는 데서 그치지 않습니다. 학업과 직장, 진로의 고민을 내놓고 서로를 위해 기도합니다.',
-              verse: '이러므로 너희 죄를 서로 고하며 병 낫기를 위하여 서로 기도하라 의인의 간구는 역사하는 힘이 많으니라', ref: '야고보서 5:16' },
-          ],
-          meetTitle: '모임 안내',
-          meets: [
-            { name: '주일 3부 예배', note: ' : 주일 오후 1시 30분, 본당 (말씀 이수철 부목사)' },
-            { name: '셀 모임', note: '' },
-            { name: '봄·가을 체육대회, 여름·겨울 수련회', note: '' },
-          ],
-          helloTitle: '처음 오시는 분께',
-          hello: '처음이어도, 오랜만이어도 괜찮습니다. 주일 오후 1시 30분, 본당에서 기다리겠습니다.' },
+          ...storyOf({ name: '청년부', people: '대학생과 직장 청년', service: '주일 3부 예배', who: '청년들', cares: '학업과 직장, 진로', when: '주일 오후 1시 30분', place: '본당', by: '말씀 이수철 부목사' }) },
       ].map((d, i) => {
         const pages = albumCfg ? deptPages(d.name) : [];
         return { ...d, rich: !!d.parts, plain: !d.parts, hidden: i !== this.state.dept, off: i !== this.state.dept ? 'is-off' : '', opacity: i === this.state.dept ? 1 : 0, slots: !albumCfg, live: !!albumCfg, pages: pages,
@@ -2026,17 +2031,17 @@ class Component extends DCLogic {
       openMeta,
       newsGroups: [
         { title: '알림', items: [
-          { no: '1.', title: '[생명의 삶]', when: '정기구독자는 10월호를 수령하시기 바랍니다.', notes: [] },
+          { no: '1.', title: '[생명의 삶]', when: '정기구독자는 10월호를 수령하시기 바랍니다', notes: [] },
           { no: '2.', title: '[임직·은퇴 감사예배 준비위원회 모임]', when: '10월 4일(주일) 1부 예배 후 / 아가페홀', notes: ['대상: 당회원, 여전도회 임원, 남전도회 임원, 안수집사 회장, 임직자 대표'] },
           { no: '3.', title: '[임시 공동의회 안내]', when: '10월 4일(주일) 2부 예배 후 / 본당', notes: ['안건: 1. 안갑준 장로 원로장로 추대건  2. 정관 개정'] },
           { no: '4.', title: '[연합구역예배 안내]', when: '10월 16일(금), 11월 20일(금) / 본당', notes: [] },
           { no: '5.', title: '[성지 순례]', when: '10월 27일(화) 오전 9시~오후 5시 / 양화진 선교사 기념관', notes: ['대상: 전 교인 참여 희망자', '신청방법: 1층 로비에 비치된 신청서 작성 (10월 18일(주일)까지)'] },
           { no: '6.', title: '[임직·은퇴 감사예배]', when: '11월 1일(주일) 오후 1시 30분 / 본당', notes: [] },
-          { no: '7.', title: '[대입 수험생 기도 신청서]', when: '로비에 신청서가 비치되어 있습니다.', notes: ['신청을 원하시는 분들은 신청서를 작성하여 신청함에 넣어주시기 바랍니다.'] },
+          { no: '7.', title: '[대입 수험생 기도 신청서]', when: '로비에 신청서가 비치되어 있습니다', notes: ['신청을 원하시는 분들은 신청서를 작성하여 신청함에 넣어주시기 바랍니다'] },
         ]},
         { title: '모임', items: [
           { no: '1.', title: '[가정과 자녀를 위한 집중기도회]', when: '매주 수요예배 후 / 본당', notes: [] },
-          { no: '2.', title: '[금요전도모임]', when: '매주 금요일 오후 2시 30분', notes: ['지역전도에 동참하기를 원하시는 분들은 1층 로비로 오시기 바랍니다.'] },
+          { no: '2.', title: '[금요전도모임]', when: '매주 금요일 오후 2시 30분', notes: ['지역전도에 동참하기를 원하시는 분들은 1층 로비로 오시기 바랍니다'] },
         ]},
       ].filter(() => !albumCfg).concat(albumCfg ? liveNewsGroups : []),
       schedule: (albumCfg ? liveSchedule.slice(0, 6) : staticSchedule),
@@ -2044,8 +2049,8 @@ class Component extends DCLogic {
       scheduleNone: !!albumCfg && !!feed && !liveSchedule.length,
       newsNone: !!albumCfg && !!feed && !liveNewsRows.length,
       newsHome: [
-        { title: '생명의 삶 10월호', when: '정기구독자는 10월호를 수령하시기 바랍니다.' },
-        { title: '대입 수험생 기도 신청서', when: '로비에 비치 · 작성 후 신청함에 넣어주세요.' },
+        { title: '생명의 삶 10월호', when: '정기구독자는 10월호를 수령하시기 바랍니다' },
+        { title: '대입 수험생 기도 신청서', when: '로비에 비치 · 작성 후 신청함에 넣어주세요' },
         { title: '가정과 자녀를 위한 집중기도회', when: '매주 수요예배 후 · 본당' },
         { title: '금요전도모임', when: '매주 금요일 오후 2시 30분 · 1층 로비' },
       ].filter(() => !albumCfg).concat(albumCfg ? liveNewsRows.slice(0, 4).map((r) => ({ title: r[1], when: r[2] || '' })) : []),
@@ -2061,7 +2066,7 @@ class Component extends DCLogic {
           { id: 'staff-kim-eunjong', file: '교회소개_위임목사_김은종.jpg', src: pastorPhoto, own: pastorPhoto, name: '김은종', role: '위임목사', email: '', duties: [] },
         ]},
         { title: '교역자', members: [
-          { id: 'staff-park-wansu', file: '교회소개_부목사_박완수.jpg', src: pic('교회소개_부목사_박완수'), name: '박완수', role: '부목사', email: '', duties: ['유치·아동부, 중고등부 담당', '교육위원회 · 봉사위원회 · 관리위원회 담당', '1~7구역 담당'] },
+          { id: 'staff-park-wansu', file: '교회소개_부목사_박완수.jpg', src: pic('교회소개_부목사_박완수'), name: '박완수', role: '부목사', email: '', duties: ['유치·아동부, 중·고등부 담당', '교육위원회 · 봉사위원회 · 관리위원회 담당', '1~7구역 담당'] },
           { id: 'staff-lee-sucheol', file: '교회소개_부목사_이수철.jpg', src: pic('교회소개_부목사_이수철'), name: '이수철', role: '부목사', email: '', duties: ['청년부 담당', '예배위원회 · 선교위원회 담당', '8~11구역 담당'] },
           { id: 'staff-yeom-seuram', file: '교회소개_교육전도사_염스람.jpg', src: pic('교회소개_교육전도사_염스람'), name: '염스람', role: '교육전도사', email: '', duties: ['유치·아동부 담당'] },
         ]},
