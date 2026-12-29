@@ -1228,6 +1228,15 @@ class Component extends DCLogic {
   // Services whose tile has a stand-in thumbnail (.yt-poster-* in the styles): the channel's
   // standing title card for that service. 열린예배 has none — its cards change every week.
   posters = { sunday: true, wed: true, fri: true, dawn: true };
+  // Where the sermon begins in a recording, in seconds from its start: a tile opens the video there, not at the
+  // waiting screen before the service.
+  //   sermonAt   — recordings looked at one by one: the sermon's title card, or the preacher announcing the text
+  //                (the 새벽예배 one has no captions and one fixed camera: its point is worked out from the clock).
+  //   sermonFrom — any other recording of that service. Recordings begin anywhere from a minute to a quarter of an
+  //                hour before the service, so this is the earliest the sermon has begun in the last months: the
+  //                video opens some minutes before the sermon, never after its start.
+  sermonAt = { fxDz_geDD9M: 1860, IjKQZjZI6uA: 1560, Eym9qQ2FDr8: 1810, V2izVqF80UY: 2085, p8H5dcFd9ug: 920 };
+  sermonFrom = { sunday: 1200, open: 1380, wed: 1440, fri: 1560, dawn: 300 };
   // ── Latest worship videos: resolved in the visitor's browser on every visit ──
   // No server and no API key. YouTube's IFrame Player API lists a playlist's video ids
   // (newest first, as the channel keeps them) and the public oEmbed endpoint gives each
@@ -1764,10 +1773,13 @@ class Component extends DCLogic {
     // else the playlist's own page. Never playnext=1: that opens whatever sits first in the
     // playlist, and when that entry is a deleted video the visitor lands on YouTube's error page.
     // The playlist page hides such entries and lists the newest service on top.
+    // A video opens where its sermon begins (sermonAt), or — a recording not looked at yet — a little before the
+    // usual point for that service (sermonFrom). A Tweaks ID opens at its own sermon only if that is known.
+    const from = (secs) => (secs ? `&t=${secs}s` : '');
     const link = (key, override) => override
-      ? `https://www.youtube.com/watch?v=${override}`
+      ? `https://www.youtube.com/watch?v=${override}` + from(this.sermonAt[override])
       : vids[key]
-        ? `https://www.youtube.com/watch?v=${vids[key].id}`
+        ? `https://www.youtube.com/watch?v=${vids[key].id}` + from(this.sermonAt[vids[key].id] != null ? this.sermonAt[vids[key].id] : this.sermonFrom[key])
         : `https://www.youtube.com/playlist?list=${playlists[key]}`;
     // Thumbnails: the newest video's own (or the Tweaks ID's) once it is known, laid over the
     // tile's stand-in card, so a tile is never blank while YouTube is unresolved or unreachable.
@@ -1854,7 +1866,7 @@ class Component extends DCLogic {
     const boldRuns = (text) => {
       const runs = [];
       String(text || '').split('**').forEach((part, i) => {
-        part.split(/(\S*·\S*)/).forEach((t, j) => { if (t) runs.push({ t: t, cls: ((i % 2 ? 'dept-b' : '') + (j % 2 ? ' dept-nb' : '')).trim() }); });
+        part.split(/(\S+·\S+)/).forEach((t, j) => { if (t) runs.push({ t: t, cls: ((i % 2 ? 'dept-b' : '') + (j % 2 ? ' dept-nb' : '')).trim() }); });
       });
       return runs;
     };
@@ -1895,6 +1907,27 @@ class Component extends DCLogic {
       meets: [{ name: '주일 11시 예배', note: ' : 주일 오전 11시, 4층 중·고등부실 (담당 박완수 부목사)' }, { name: '소그룹 모임', note: '' }],
       helloTitle: '처음 오는 친구에게',
       hello: '처음이어도, 오랜만이어도 괜찮습니다. **주일 오전 11시, 4층 중·고등부실**에서 기다리겠습니다',
+    };
+    // 유치·아동부: 예수님을 닮아 자라는 어린이 — what the page said before (찬양과 말씀, 놀이와 분반 공부로 신앙의 기초 · 함께 예배하고
+    // 함께 놀며 믿음의 우정 · 부모님과 소통하며 양육), written out the way other churches introduce their 유치부 · 아동부: a motto with
+    // its verse, who it is for, what it aims at, when and where it meets. Its verses are its own, each a short one, in the same translation.
+    const kidsStory = {
+      lead: '예수님을 닮아 믿음도 마음도 함께 자랍니다',
+      verse: '예수는 지혜와 키가 자라가며 하나님과 사람에게 더욱 사랑스러워 가시더라',
+      verseRef: '누가복음 2:52',
+      intro: '일심교회 유치·아동부는 만 3세부터 초등학교 6학년까지의 어린이가 **함께 예배하며 자라는 공동체**입니다. 어릴 때 만난 하나님과 어릴 때 배운 말씀은 **평생 믿음의 뿌리**가 됩니다. 교회가 즐거운 곳이 되고 예수님을 닮아 자라도록, **교회와 가정이 한마음으로** 돌봅니다',
+      parts: [
+        { title: '말씀으로 기초를 세웁니다', body: '찬양과 말씀, 놀이와 분반 공부로 하나님을 만납니다. 어린이의 눈높이에 맞춘 예배와 공부로 **신앙의 기초**를 세웁니다',
+          verse: '마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라', ref: '잠언 22:6' },
+        { title: '함께 놀며 친구가 됩니다', body: '함께 예배하고 함께 놀며 **믿음의 우정**을 쌓습니다. 교회가 **오고 싶은 곳**이 되도록 선생님들이 사랑으로 맞이합니다',
+          verse: '보라 형제가 연합하여 동거함이 어찌 그리 선하고 아름다운고', ref: '시편 133:1' },
+        { title: '가정과 함께 키웁니다', body: '신앙은 교회와 가정이 함께 가르칩니다. **부모님과 소통하며** 한 아이 한 아이를 하나님의 자녀로 양육합니다',
+          verse: '보라 자식들은 여호와의 기업이요 태의 열매는 그의 상급이로다', ref: '시편 127:3' },
+      ],
+      meetTitle: '모임 안내',
+      meets: [{ name: '주일 예배', note: ' : 주일 오전 11시, 3층 유치부실 · 아동부실 (담당 박완수 부목사 · 염스람 교육전도사)' }, { name: '분반 공부', note: '' }, { name: '여름성경학교', note: '' }],
+      helloTitle: '처음 오는 어린이와 부모님께',
+      hello: '처음이어도 괜찮습니다. **주일 오전 11시, 3층 유치부실 · 아동부실**로 오시면 선생님들이 반갑게 맞이합니다',
     };
     // 부서소개: every photo of the department — the ones dropped straight into its folder and the ones inside
     // its event folders — newest first; each opens large. What departments did together is kept in the other
@@ -2054,8 +2087,7 @@ class Component extends DCLogic {
       deptNext: () => this.setState(s => ({ dept: (s.dept + 1) % 3 })),
       depts: [
         { id: 'dept-kinder-elem', group: '교육부', name: '유치·아동부', photos: [1,2,3,4].map(n => ({ id: 'kinderelem-' + n, file: '부서소개_유치아동부_' + n + '.jpg', src: pic('부서소개_유치아동부_' + n) })),
-          meta: '연령 : 만 3세 – 초등학교 6학년 | 예배 : 주일 오전 11시, 3층 유치부실 · 아동부실 | 담당교역자 : 박완수 부목사 · 염스람 교육전도사',
-          lines: ['하나, 찬양과 말씀, 놀이와 분반 공부로 하나님을 만나고 신앙의 기초를 세웁니다', '하나, 함께 예배하고 함께 놀며 믿음의 우정을 쌓습니다', '하나, 부모님과 소통하며 하나님의 자녀로 양육합니다'] },
+          ...kidsStory },
         { id: 'dept-middle', group: '교육부', name: '중·고등부', photos: [1,2,3,4].map(n => ({ id: 'middle-' + n, file: '부서소개_중고등부_' + n + '.jpg', src: pic('부서소개_중고등부_' + n) })),
           ...middleStory },
         { id: 'dept-youth', group: '교육부', name: '청년부', photos: [1,2,3,4].map(n => ({ id: 'youth-' + n, file: '부서소개_청년부_' + n + '.jpg', src: pic('부서소개_청년부_' + n) })),
