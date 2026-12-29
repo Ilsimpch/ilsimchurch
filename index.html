@@ -1680,6 +1680,17 @@ class Component extends DCLogic {
     this._onHash = read;
     addEventListener('hashchange', read);
   }
+  // 부서소개 shows the photos inside the 교육부 albums. The album list may have come from the browser's own store
+  // (it is kept for five minutes), which holds no photo lists — so whenever that page is on screen, the lists it
+  // needs are fetched, once (ensurePhotos skips the ones it already has).
+  componentDidUpdate() {
+    if (this.state.page !== 'depts' || !this.state.albums || !this.albumCfg()) return;
+    const ids = this.state.albums.filter((a) => a.kind === 'album' && this.albumGroup(a.dept) === '교육부').map((a) => a.id);
+    const key = ids.join(',');
+    if (key === this._deptAsked) return;
+    this._deptAsked = key;
+    this.ensurePhotos(ids);
+  }
   componentWillUnmount() { this._alive = false; removeEventListener('hashchange', this._onHash); removeEventListener('keydown', this._onKey); removeEventListener('resize', this._onResize); document.removeEventListener('scroll', this._onCarScroll, true); }
   // 메뉴를 옮길 때의 디졸브: 지금 화면이 서서히 사라지면서 새 화면이 겹쳐 나타난다.
   // The published site cross-fades the two screens (View Transitions); where the browser can't do that,
