@@ -6,7 +6,7 @@
 <title>일심교회</title>
 <meta name="description" content="대한예수교장로회 일심교회 — 서울 강남구 대치동. 예배 안내, 예배 영상, 교회 소식.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<script>window.ILSIM_ASSETS = ["hero-art-wide.webp", "hero-art.webp", "pastor-figure.webp", "pastor-portrait.webp", "pastor-robe.webp", "pastor.webp", "poster-dawn.webp", "poster-fri.webp", "poster-sunday.webp", "poster-wed.webp"]; window.ILSIM_ALBUMS = {"key": "AIzaSyCl18gV0vKU-HoJ-379imb6rEIP1R2F79w", "root": "1PRjCb6mFbzt9rT3oD3eknA-QTlxf531T"};</script>
+<script>window.ILSIM_ASSETS = ["hero-art-wide.webp", "hero-art.webp", "pastor-figure.webp", "pastor-portrait-cut.webp", "pastor-portrait.webp", "pastor-robe.webp", "pastor.webp", "poster-dawn.webp", "poster-fri.webp", "poster-sunday.webp", "poster-wed.webp"]; window.ILSIM_ALBUMS = {"key": "AIzaSyCl18gV0vKU-HoJ-379imb6rEIP1R2F79w", "root": "1PRjCb6mFbzt9rT3oD3eknA-QTlxf531T"};</script>
 <script src="assets/react.production.min.js"></script>
 <script src="assets/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -470,6 +470,8 @@ textarea.input { min-height: 90px; resize: vertical; }
     .nav a:hover { color: var(--color-accent-700); text-decoration: none; }
     .table th, .table td { padding: 12px 14px; }
     .table thead th { font-size: 14.5px; letter-spacing: 0.06em; font-weight: 400; color: var(--color-neutral-700); }
+    /* 섬기는 분들: a photo stands straight on the page, with no box behind it, so a cut-out with a clear ground shows the page through. The stand-in figure steps aside once the photo is in. */
+    .m-face img.is-on ~ svg { display: none !important; }
     @media (max-width: 640px) {
       body { font-size: 16px; line-height: 23px; }
       p, li, td, th, figcaption, blockquote { line-height: 1.45 !important; }
@@ -739,16 +741,16 @@ textarea.input { min-height: 90px; resize: vertical; }
           <div class="m-2col" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 42px clamp(20px, 3vw, 40px);">
             <sc-for list="{{ g.members }}" as="m" hint-placeholder-count="2">
               <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
-                <div class="m-photo" style="width: 168px; height: 210px; border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface);">
+                <div class="m-photo" style="width: 168px; height: 210px; border-radius: var(--radius-md); overflow: hidden;">
                   <sc-if value="{{ m.slot }}" hint-placeholder-val="{{ true }}">
                     <image-slot id="{{ m.id }}" shape="rect" fit="cover" src="{{ m.src }}" placeholder="{{ m.file }}" role="img" aria-label="{{ m.name }} {{ m.role }}" style="width: 168px; height: 210px; display: block;"></image-slot>
                   </sc-if>
                   <sc-if value="{{ m.live }}" hint-placeholder-val="{{ false }}">
                     <div class="m-face" role="img" aria-label="{{ m.label }}" style="position: relative; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center;">
-                      <svg viewBox="0 0 64 80" aria-hidden="true" style="width: 62%; display: block; opacity: 0.28; color: var(--color-neutral-600);"><circle cx="32" cy="30" r="14" fill="currentColor"></circle><path d="M6 80c0-16 11.5-27 26-27s26 11 26 27z" fill="currentColor"></path></svg>
                       <sc-if value="{{ m.photo }}" hint-placeholder-val="{{ false }}">
                         <img src="{{ m.photo }}" data-fid="{{ m.photoId }}" data-w="480" alt="" loading="lazy" onError="{{ imgFail }}" onLoad="{{ imgOk }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;">
                       </sc-if>
+                      <svg viewBox="0 0 64 80" aria-hidden="true" style="width: 62%; display: block; opacity: 0.28; color: var(--color-neutral-600);"><circle cx="32" cy="30" r="14" fill="currentColor"></circle><path d="M6 80c0-16 11.5-27 26-27s26 11 26 27z" fill="currentColor"></path></svg>
                     </div>
                   </sc-if>
                 </div>
@@ -1527,16 +1529,17 @@ class Component extends DCLogic {
   driveImg(id, w) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; }
   imgFail = (e) => {
     const img = e.currentTarget; const id = img.getAttribute('data-fid'); const w = img.getAttribute('data-w') || '640';
-    if (!id) { img.style.display = 'none'; return; }
+    if (!id) { img.style.display = 'none'; img.classList.remove('is-on'); return; }
     if (img.dataset.tried !== id) { img.dataset.tried = id; img.dataset.n = '0'; }
     let t = '';
     Object.keys(this._photos || {}).some((k) => this._photos[k].some((p) => (p.id === id && p.t ? ((t = p.t), true) : false)));
     if (!t) (this.state.bulletins || []).some((b) => (b.id === id && b.t ? ((t = b.t), true) : false));
     const alts = ['https://drive.google.com/thumbnail?id=' + id + '&sz=w' + w, t ? t.replace(/=s\d+$/, '=s' + w) : ''].filter(Boolean);
     const n = Number(img.dataset.n || 0);
-    if (n < alts.length) { img.dataset.n = String(n + 1); img.src = alts[n]; } else { img.style.display = 'none'; }
+    if (n < alts.length) { img.dataset.n = String(n + 1); img.src = alts[n]; } else { img.style.display = 'none'; img.classList.remove('is-on'); }
   };
-  imgOk = (e) => { e.currentTarget.style.display = 'block'; };
+  // A picture that has come in is marked: where a stand-in is drawn with it (섬기는 분들), the stand-in steps aside.
+  imgOk = (e) => { e.currentTarget.style.display = 'block'; e.currentTarget.classList.add('is-on'); };
   pickDept(i) { return (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ dept: i }); }; }
   // ── 옆으로 넘겨 보는 줄 ──
   // One screenful ("page") holds this many across; the stylesheet uses the same widths.
@@ -1732,8 +1735,8 @@ class Component extends DCLogic {
       const photo = pid ? this.driveImg(pid, 480) : (own || '');
       return { slot: !albumCfg, live: !!albumCfg, photo: photo, photoId: pid, label: name + (photo ? ' 사진' : '') };
     };
-    // The pastor's card photo: head and shoulders from his robe photo (an upload here, a file under assets/ on the site).
-    const pastorPhoto = 'assets/pastor-portrait.webp';
+    // The pastor's card photo: head and shoulders from his robe photo, cut out on a clear ground (an upload here, a file under assets/ on the site).
+    const pastorPhoto = 'assets/pastor-portrait-cut.webp';
     // The home page shows the newest of the 교회 행사 folder (the ones that already have photos first).
     const homeDept = albumDepts.find((d) => d.indexOf('행사') >= 0) || '';
     const homePool = homeDept ? allAlbums.filter((a) => a.dept === homeDept) : allAlbums;
