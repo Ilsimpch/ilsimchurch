@@ -436,6 +436,15 @@ textarea.input { min-height: 90px; resize: vertical; }
      comes after 예배 영상 and before 예배 안내; on two columns it takes the whole row under both. */
   .home-sermons { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
   @media (min-width: 900px) { .home-sermons { padding-top: 28px; border-top: 1px solid var(--color-neutral-300); } }
+  /* Upright tiles (유튜브 쇼츠, 9:16): five across on a computer — one sermon's worth — four on a tablet, two on a phone (shortCols). */
+  .shorts-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 18px; }
+  @media (max-width: 899.98px) { .shorts-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .shorts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+  .short-card { display: block; min-width: 0; color: inherit; text-decoration: none; }
+  .short-tile { position: relative; aspect-ratio: 9 / 16; background-color: var(--color-neutral-900); border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--color-bg); }
+  .short-card:hover .yt-play, .short-card:focus-visible .yt-play { background: var(--color-accent-700) !important; }
+  .short-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 10px; font-size: 16px; line-height: 23px; font-family: var(--font-heading); font-weight: 600; }
+  .short-frame { position: relative; flex: none; aspect-ratio: 9 / 16; height: min(82vh, calc(92vw * 16 / 9)); height: min(82dvh, calc(92vw * 16 / 9)); border-radius: 10px; overflow: hidden; background: #000; }
   /* 옆으로 넘겨 보는 줄 (교회 앨범 · 주보 · 부서 사진): 한 화면분씩 가로로 놓고 화살표나 손가락으로 넘긴다.
      How many fit on one screenful is decided in the logic (carCols / homeCols) with the same widths as here. */
   /* 메인: 큰 제목 아래 내용은 제목보다 조금 들여 쓴다 */
@@ -649,21 +658,35 @@ textarea.input { min-height: 90px; resize: vertical; }
           <a class="m-more" href="#worship" onClick="{{ goWorship }}" style="display:inline-block; margin-top: 20px; font-size: 16.5px;">지난 설교 보기 →</a>
         </div>
         <div class="home-sermons">
-          <h2 class="m-kicker" style="display: block; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent-800); margin: 0 0 18px;">목사님 설교</h2>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 0 0 18px;">
+            <h2 class="m-kicker" style="display: block; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent-800); margin: 0;">목사님 설교</h2>
+            <sc-if value="{{ hasSermons }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ shortsHref }}" target="_blank" rel="noopener" style="font-size: 16.5px;">짧은 설교 전체 보기 →</a>
+            </sc-if>
+          </div>
           <sc-if value="{{ hasSermons }}" hint-placeholder-val="{{ false }}">
-            <div class="m-2col home-alb">
-              <sc-for list="{{ sermonTiles }}" as="v" hint-placeholder-count="4">
-                <div>
-                  <a class="yt-tile" href="{{ v.href }}" target="_blank" rel="noopener" aria-label="{{ v.title }} 설교 영상 YouTube에서 보기" style="position: relative; aspect-ratio: 16 / 9; background-color: var(--color-neutral-900); border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--color-bg); text-decoration: none;">
-                    <img src="{{ v.thumb }}" alt="" loading="lazy" onError="{{ v.thumbFail }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
-                    <span class="yt-play" aria-hidden="true" style="position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--color-neutral-900) 74%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-bg) 72%, transparent);">
-                      <svg width="18" height="18" viewBox="0 0 18 18" style="display: block; margin-left: 3px;"><path d="M4 2v14l12-7z" fill="currentColor"></path></svg>
-                    </span>
-                  </a>
-                  <p class="m-vlabel" style="margin: 8px 0 0; font-size: 17px; line-height: 24px; font-family: var(--font-heading); font-weight: 600;"><a href="{{ v.href }}" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">{{ v.title }}</a></p>
-                  <p class="m-vsub" style="margin: 2px 0 0; font-size: 15px; line-height: 22px; color: var(--color-neutral-700);">{{ v.sub }}</p>
-                </div>
-              </sc-for>
+            <div class="car" style="--car-top: 42%;">
+              <div class="car-track">
+                <sc-for list="{{ shortPages }}" as="pg" hint-placeholder-count="1">
+                  <div class="car-page shorts-row">
+                    <sc-for list="{{ pg.items }}" as="v" hint-placeholder-count="5">
+                      <a class="short-card" href="{{ v.href }}" target="_blank" rel="noopener" onClick="{{ v.open }}" aria-label="{{ v.title }} 짧은 설교 영상 보기">
+                        <span class="yt-tile short-tile">
+                          <img src="{{ v.thumb }}" data-alt="{{ v.thumbAlt }}" alt="" loading="lazy" onError="{{ v.thumbFail }}" onLoad="{{ v.thumbSeen }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+                          <span class="yt-play" aria-hidden="true" style="position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--color-neutral-900) 74%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-bg) 72%, transparent);">
+                            <svg width="18" height="18" viewBox="0 0 18 18" style="display: block; margin-left: 3px;"><path d="M4 2v14l12-7z" fill="currentColor"></path></svg>
+                          </span>
+                        </span>
+                        <span class="short-title">{{ v.title }}</span>
+                      </a>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ shortMulti }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="car-btn car-prev" aria-label="이전 설교들" onClick="{{ carPrev }}">‹</button>
+                <button type="button" class="car-btn car-next" aria-label="다음 설교들" onClick="{{ carNext }}">›</button>
+              </sc-if>
             </div>
           </sc-if>
           <sc-if value="{{ noSermons }}">
@@ -1223,6 +1246,15 @@ textarea.input { min-height: 90px; resize: vertical; }
 </div>
 
 <!-- 사진 크게 보기 -->
+<sc-if value="{{ shortOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="lb short-lb" role="dialog" aria-modal="true" aria-label="{{ shortTitle }}" onClick="{{ shortClose }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(12, 16, 20, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;">
+    <div class="short-frame" onClick="{{ lbStop }}">
+      <iframe src="{{ shortSrc }}" title="{{ shortTitle }}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;"></iframe>
+    </div>
+    <a href="{{ shortHref }}" target="_blank" rel="noopener" onClick="{{ lbStop }}" style="color: #fff; font-size: 15px; line-height: 22px; letter-spacing: 0.04em; opacity: 0.85;">YouTube에서 보기 ↗</a>
+    <button type="button" class="lb-btn" aria-label="닫기" onClick="{{ shortClose }}" style="right: 12px; top: 12px; font-size: 26px;">×</button>
+  </div>
+</sc-if>
 <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
   <div class="lb {{ lbMode }}" role="dialog" aria-label="사진 크게 보기" onClick="{{ lbClose }}" style="position: fixed; inset: 0; z-index: 100; background: rgba(12, 16, 20, 0.94); display: flex; align-items: center; justify-content: center;">
     <img src="{{ lbSrc }}" data-fid="{{ lbId }}" data-w="1600" alt="{{ lbAlt }}" loading="lazy" onError="{{ imgFail }}" onLoad="{{ imgOk }}" onClick="{{ lbStop }}" style="max-width: 92vw; max-height: 84vh; object-fit: contain; border-radius: 4px; display: block;">
@@ -1237,7 +1269,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"season":{"editor":"enum","options":["auto","winter","summer"],"default":"auto","tsType":"string","section":"예배 시간"},"youtubeId":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 주일예배 (메인)"},"sermonTitle":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 주일예배 (메인)"},"sermonMeta":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 주일예배 (메인)"},"youtubeIdOpen":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 열린예배"},"openTitle":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 열린예배"},"openMeta":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 열린예배"},"youtubeIdWed":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 수요예배"},"youtubeIdDawn":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 새벽예배"},"youtubeIdFri":{"editor":"text","default":"","tsType":"string","section":"예배 영상 · 금요기도회"},"videoMode":{"editor":"enum","options":["auto","live"],"default":"auto","tsType":"string","section":"기타"},"channelUrl":{"editor":"text","default":"","tsType":"string","section":"기타"},"$preview":{"width":1280,"height":2700}}'>
 class Component extends DCLogic {
-  state = { page: 'home', dept: 0, newsOpen: false, vids: null, albums: null, albumErr: false, albumDept: '', albumShow: 12, cols: (typeof innerWidth === 'number' && innerWidth <= 640) ? 2 : ((typeof innerWidth === 'number' && innerWidth < 900) ? 3 : 4), homeCols: (typeof innerWidth === 'number' && innerWidth < 900) ? 2 : 4, albumOpen: null, photoRev: 0, lb: null, lbSolo: null, people: null, bulletins: null, feed: null };
+  state = { page: 'home', dept: 0, newsOpen: false, vids: null, albums: null, albumErr: false, albumDept: '', albumShow: 12, cols: (typeof innerWidth === 'number' && innerWidth <= 640) ? 2 : ((typeof innerWidth === 'number' && innerWidth < 900) ? 3 : 4), homeCols: (typeof innerWidth === 'number' && innerWidth < 900) ? 2 : 4, albumOpen: null, photoRev: 0, lb: null, lbSolo: null, people: null, bulletins: null, feed: null, shorts: null, short: null, shortCols: (typeof innerWidth === 'number' && innerWidth <= 640) ? 2 : ((typeof innerWidth === 'number' && innerWidth < 900) ? 4 : 5) };
   // One YouTube playlist per service. The channel keeps each newest-first.
   playlists = {
     sunday: 'PL22_WjwmV4sYWhPrUAcTdLMT98NFzQMUm',
@@ -1263,10 +1295,10 @@ class Component extends DCLogic {
   //                video opens some minutes before the sermon, never after its start.
   sermonAt = { fxDz_geDD9M: 1860, IjKQZjZI6uA: 1560, Eym9qQ2FDr8: 1810, V2izVqF80UY: 2085, p8H5dcFd9ug: 920 };
   sermonFrom = { sunday: 1200, open: 1380, wed: 1440, fri: 1560, dawn: 300 };
-  // 메인 › 목사님 설교: the pastor's sermons, cut and edited, newest first — { id: the YouTube video, title, sub: a line
-  // under the title (본문 · 날짜), at: seconds in, if the video should open partway }. Up to four show (one row on a
-  // computer, two rows of two on a phone); with none, the space says the videos are on their way.
-  sermonVideos = [];
+  // 메인 › 목사님 설교: short upright videos cut from the sermons (유튜브 쇼츠). Whatever the channel puts in this playlist
+  // shows by itself, newest first; a private video is left out until it is made public. With none, the space says the
+  // videos are on their way. See loadShorts.
+  shortsList = 'PLe98wcUMEeAY';
   // ── Latest worship videos: resolved in the visitor's browser on every visit ──
   // No server and no API key. YouTube's IFrame Player API lists a playlist's video ids
   // (newest first, as the channel keeps them) and the public oEmbed endpoint gives each
@@ -1310,8 +1342,8 @@ class Component extends DCLogic {
   }
   // A playlist's video ids, newest first. Asked from its first entry, then from the next three:
   // one that starts with a video nobody can play is only listed from a playable entry on.
-  async ytPlaylistIds(list) {
-    for (let from = 0; from < 4; from++) {
+  async ytPlaylistIds(list, tries) {
+    for (let from = 0; from < (tries || 4); from++) {
       const ids = await this.ytListFrom(list, from);
       if (ids.length) return ids;
     }
@@ -1368,6 +1400,56 @@ class Component extends DCLogic {
     }
     return null;
   }
+  // The shorts playlist, read the same way as the services' playlists. New shorts may wait at its top as private
+  // videos, a sermon's worth at a time, so it is asked from further down as well.
+  async loadShorts() {
+    const list = this.shortsList;
+    if (!list) return;
+    const KEY = 'ilsim.shorts.v1';
+    let last = null;
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && c.list === list && Array.isArray(c.items)) {
+        last = c.items;
+        this.setState({ shorts: last });
+        if (Date.now() - c.t < 5 * 60 * 1000) return;
+      }
+    } catch (e) {}
+    const ids = (await this.ytPlaylistIds(list, 7)).slice(0, 25);
+    const titles = await Promise.all(ids.map((id) => this.ytTitle(id)));
+    let items = ids.map((id, i) => ({ id: id, title: titles[i] })).filter((v) => v.title).slice(0, 20);
+    // Nothing came back: YouTube may only be out of reach, so what showed last stays, unless its videos are gone.
+    if (!items.length && last && last.length) {
+      const gone = await Promise.all(last.map((v) => this.ytGone(v.id)));
+      items = last.filter((v, i) => !gone[i]);
+    }
+    if (this._alive) this.setState({ shorts: items });
+    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), list: list, items: items })); } catch (e) {}
+  }
+  // A short plays over the page; with a key or button that asks for a new tab, the link does its usual job.
+  openShort(id) {
+    return (e) => {
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button)) return;
+      if (e && e.preventDefault) e.preventDefault();
+      this._shortFrom = (e && e.currentTarget) || null;
+      this.setState({ short: id });
+      setTimeout(() => { const b = document.querySelector('.short-lb .lb-btn'); if (b) b.focus(); }, 60);
+    };
+  }
+  closeShort = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    this.setState({ short: null });
+    const el = this._shortFrom; this._shortFrom = null;
+    if (el && el.focus) setTimeout(() => el.focus({ preventScroll: true }), 0);
+  };
+  // YouTube's upright picture of a short; where there is none, the ordinary one (the tile shows its middle).
+  // For a missing picture YouTube may also send a small grey card, 120 wide, as if all were well.
+  shortThumbNext(img) {
+    const alt = img.dataset.alt;
+    if (alt && img.getAttribute('src') !== alt) { img.dataset.alt = ''; img.src = alt; } else img.style.display = 'none';
+  }
+  shortThumbFail = (e) => this.shortThumbNext(e.currentTarget);
+  shortThumbSeen = (e) => { const img = e.currentTarget; if (img.dataset.alt && img.naturalWidth <= 120) this.shortThumbNext(img); };
   async loadLatest() {
     const KEY = 'ilsim.latestVideos.v1';
     // The last result shows at once. Once it is 5 minutes old YouTube is asked again behind it,
@@ -1669,6 +1751,7 @@ class Component extends DCLogic {
   // ── 옆으로 넘겨 보는 줄 ──
   // One screenful ("page") holds this many across; the stylesheet uses the same widths.
   carCols() { const w = typeof innerWidth === 'number' ? innerWidth : 1280; return w <= 640 ? 2 : (w < 900 ? 3 : 4); }
+  shortCols() { const w = typeof innerWidth === 'number' ? innerWidth : 1280; return w <= 640 ? 2 : (w < 900 ? 4 : 5); }
   homeCols() { const w = typeof innerWidth === 'number' ? innerWidth : 1280; return w < 900 ? 2 : 4; }
   carStep(dir) {
     return (e) => {
@@ -1696,8 +1779,10 @@ class Component extends DCLogic {
     read();
     this._alive = true;
     this.loadLatest();
+    this.loadShorts();
     this.loadAlbums();
     this._onKey = (e) => {
+      if (this.state.short) { if (e.key === 'Escape') this.closeShort(); return; }
       if (this.state.lb == null && !this.state.lbSolo) return;
       if (e.key === 'Escape') this.setState({ lb: null, lbSolo: null });
       if (e.key === 'ArrowLeft') this.lbStep(-1)();
@@ -1714,8 +1799,8 @@ class Component extends DCLogic {
     };
     document.addEventListener('scroll', this._onCarScroll, true);
     this._onResize = () => {
-      const c = this.carCols(), h = this.homeCols();
-      if (c !== this.state.cols || h !== this.state.homeCols) { this.setState({ cols: c, homeCols: h }); this.carReset(''); }
+      const c = this.carCols(), h = this.homeCols(), n = this.shortCols();
+      if (c !== this.state.cols || h !== this.state.homeCols || n !== this.state.shortCols) { this.setState({ cols: c, homeCols: h, shortCols: n }); this.carReset(''); }
     };
     addEventListener('resize', this._onResize);
     this._onResize();
@@ -2074,9 +2159,14 @@ class Component extends DCLogic {
         tile('dawn', this.props.youtubeIdDawn, '새벽예배', '월~토 오전 5시 30분'),
         tile('fri', this.props.youtubeIdFri, '금요기도회', '금요일 오후 8시'),
       ],
-      sermonTiles: this.sermonVideos.slice(0, 4).map((v) => ({ title: v.title, sub: v.sub || '', href: `https://www.youtube.com/watch?v=${v.id}` + from(v.at),
-        thumb: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, thumbFail: hideImg })),
-      hasSermons: this.sermonVideos.length > 0, noSermons: this.sermonVideos.length === 0,
+      shortPages: chunk((st.shorts || []).map((v) => ({ title: v.title, href: `https://www.youtube.com/shorts/${v.id}`, open: this.openShort(v.id),
+        thumb: `https://i.ytimg.com/vi/${v.id}/oardefault.jpg`, thumbAlt: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, thumbFail: this.shortThumbFail, thumbSeen: this.shortThumbSeen })), st.shortCols),
+      shortMulti: (st.shorts || []).length > st.shortCols,
+      hasSermons: !!(st.shorts && st.shorts.length), noSermons: !(st.shorts && st.shorts.length),
+      shortsHref: `https://www.youtube.com/playlist?list=${this.shortsList}`,
+      shortOpen: !!st.short, shortSrc: st.short ? `https://www.youtube.com/embed/${st.short}?autoplay=1&playsinline=1&rel=0` : '',
+      shortHref: st.short ? `https://www.youtube.com/shorts/${st.short}` : '', shortTitle: ((st.shorts || []).find((v) => v.id === st.short) || {}).title || '짧은 설교 영상',
+      shortClose: this.closeShort,
       videoTiles: [
         tile('sunday', vid, '주일예배', sermonTitle),
         tile('wed', this.props.youtubeIdWed, '수요예배', '수요일 ' + wed),
