@@ -432,7 +432,7 @@ textarea.input { min-height: 90px; resize: vertical; }
     .home-alb { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: calc((clamp(28px, 5vw, 96px) + 32px) / 3); }
   }
   @media (max-width: 899.98px) { .home-duo { grid-template-columns: minmax(0, 1fr) !important; } }
-  /* 메인 › 목사님 설교: the space for the pastor's sermons, cut and edited. Second in the markup, so on one column it
+  /* 메인 › 오늘의 1분: the space for the pastor's sermons, cut and edited. Second in the markup, so on one column it
      comes after 예배 영상 and before 예배 안내; on two columns it takes the whole row under both. */
   .home-sermons { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
   @media (min-width: 900px) { .home-sermons { padding-top: 28px; border-top: 1px solid var(--color-neutral-300); } }
@@ -659,7 +659,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         </div>
         <div class="home-sermons">
           <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 0 0 18px;">
-            <h2 class="m-kicker" style="display: block; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent-800); margin: 0;">목사님 설교 보기 <span style="color: var(--color-accent-700); white-space: nowrap;">오늘의 1분</span></h2>
+            <h2 class="m-kicker" style="display: block; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent-800); margin: 0;">오늘의 1분</h2>
             <sc-if value="{{ hasSermons }}" hint-placeholder-val="{{ false }}">
               <a href="{{ shortsHref }}" target="_blank" rel="noopener" style="font-size: 16.5px;">전체 보기 →</a>
             </sc-if>
@@ -1295,7 +1295,7 @@ class Component extends DCLogic {
   //                video opens some minutes before the sermon, never after its start.
   sermonAt = { fxDz_geDD9M: 1860, IjKQZjZI6uA: 1560, Eym9qQ2FDr8: 1810, V2izVqF80UY: 2085, p8H5dcFd9ug: 920 };
   sermonFrom = { sunday: 1200, open: 1380, wed: 1440, fri: 1560, dawn: 300 };
-  // 메인 › 목사님 설교: short upright videos cut from the sermons (유튜브 쇼츠). Whatever the channel puts in this playlist
+  // 메인 › 오늘의 1분: short upright videos cut from the sermons (유튜브 쇼츠). Whatever the channel puts in this playlist
   // shows by itself, newest first; a private video is left out until it is made public. With none, the space says the
   // videos are on their way. See loadShorts.
   shortsList = 'PLe98wcUMEeAY';
